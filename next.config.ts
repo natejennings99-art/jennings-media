@@ -34,6 +34,8 @@ const securityHeaders = [
   },
 ];
 
+const staticCache = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
@@ -62,8 +64,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: process.env.NODE_ENV === "production" ? securityHeaders : securityHeaders.slice(0, 4) },
-      // Films and photos: let browsers keep them for a week instead of re-checking every visit.
-      { source: "/media/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
+      // Films and photos in /public: let browsers keep them for a week instead of re-checking every visit,
+      // then serve the cached copy while refreshing for up to 30 more days. Not "immutable": these filenames
+      // are not content-hashed (hero.mp4, spa-bath.jpg), so a replaced file must still reach visitors.
+      ...["/media/:path*", "/photos/:path*"].map((source) => ({ source, headers: staticCache })),
     ];
   },
 };
