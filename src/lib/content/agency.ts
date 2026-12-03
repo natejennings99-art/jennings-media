@@ -286,3 +286,26 @@ export function industryMatches(name: string, projectIndustry: string | null | u
   if (!cfg) return hay === name.toLowerCase();
   return cfg.match.some((k) => hay.includes(k));
 }
+
+/**
+ * The offer box near the end of each insight article: real estate reads point to the free
+ * listing reel (one per agent), every other topic to a free 15-minute call. Wording mirrors
+ * what /free-listing-reel and /book-a-call already say; it adds no new claims.
+ */
+export function articleOffer(a: Pick<Article, "category">) {
+  if (a.category === "Real Estate")
+    return {
+      label: "For Tampa Bay agents",
+      title: "Your next listing, as a free 30-second reel.",
+      text: "Tampa, St. Pete and Clearwater agents can claim one free vertical listing reel, delivered within 48 hours. One per agent, no contract.",
+      href: "/free-listing-reel",
+      cta: "Claim your free listing reel",
+    };
+  return {
+    label: "Want this for your business?",
+    title: "Book a free 15-minute call.",
+    text: "Tell us what you need and Nate calls you back within one business day to talk it through.",
+    href: "/book-a-call",
+    cta: "Book a call",
+  };
+}

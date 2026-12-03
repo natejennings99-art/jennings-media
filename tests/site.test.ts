@@ -45,3 +45,12 @@ test("content tiers: three of them, and every price comes from plans.ts or is a 
   assert.equal(tierPriceLabel({ price: null }, false), "Quoted on your call");
   assert.equal(tierPriceLabel({ price: 1500 }, false), "$1,500");
 });
+
+test("each insight article ends with an offer: real estate gets the free reel, the rest a call", async () => {
+  const { ARTICLES, articleOffer } = await import("@/lib/content/agency");
+  for (const a of ARTICLES) {
+    const o = articleOffer(a);
+    assert.equal(o.href, a.category === "Real Estate" ? "/free-listing-reel" : "/book-a-call", a.slug);
+    assert.ok(!/checkout|pay online/i.test(`${o.title} ${o.text} ${o.cta}`), a.slug);
+  }
+});

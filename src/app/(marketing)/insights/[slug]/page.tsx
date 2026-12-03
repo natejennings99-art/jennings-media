@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { ARTICLES } from "@/lib/content/agency";
+import { ARTICLES, articleOffer } from "@/lib/content/agency";
 import { BRAND } from "@/lib/brand";
 import { SplitReveal } from "@/components/experience/split-reveal";
 import { TransitionLink } from "@/components/experience/transition";
@@ -34,6 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
   if (index === -1) notFound();
   const a = ARTICLES[index];
   const next = ARTICLES[(index + 1) % ARTICLES.length];
+  const offer = articleOffer(a);
   return (
     <article>
       <ReadingProgress />
@@ -79,6 +80,15 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
               );
             return <p key={i}>{b.text}</p>;
           })}
+          <aside aria-label={offer.label} className="mt-14 rounded-2xl border border-accent-300/30 bg-white/[0.03] p-7 sm:p-9">
+            <p className="label text-accent-300">{offer.label}</p>
+            <p className="mt-4 text-[clamp(1.4rem,2.4vw,1.9rem)] leading-tight font-semibold tracking-[-0.02em] text-bone-50">{offer.title}</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-mist-300">{offer.text}</p>
+            <TransitionLink href={offer.href} className="group mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-accent-300 px-6 text-[14px] font-semibold text-ink-950 transition-colors hover:bg-bone-50">
+              {offer.cta}
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </TransitionLink>
+          </aside>
         </div>
       </div>
       {next.slug !== a.slug && (
@@ -90,7 +100,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
           </p>
         </TransitionLink>
       )}
-      <FinalCta />
+      <FinalCta secondary={a.category === "Real Estate" ? { href: "/free-listing-reel", label: "Agents: claim a free listing reel" } : undefined} />
     </article>
   );
 }
