@@ -37,9 +37,13 @@ export function Hero({ videoUrl, trustLine, clients, priceLine }: { videoUrl: st
   // Keep the background film playing: resume after tab switches, rest while scrolled away.
   // Phones wait for the page to finish loading before fetching the film, so the headline,
   // price and buttons arrive first; the light poster covers the gap.
+  // The film's src is chosen here rather than with <source media>, which not every browser
+  // honors, so phones only ever download the light 720p cut.
   useEffect(() => {
     const v = video.current;
-    if (!v || prefersReducedMotion()) return;
+    if (!v || !videoUrl || prefersReducedMotion()) return;
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const src = phone && videoUrl.endsWith("/media/video/hero.mp4") ? videoUrl.replace("hero.mp4", "hero-mobile.mp4") : videoUrl;
     let ready = false;
     let onScreen = true;
     let timer = 0;
@@ -51,9 +55,9 @@ export function Hero({ videoUrl, trustLine, clients, priceLine }: { videoUrl: st
     const begin = () => {
       ready = true;
       v.preload = "auto";
+      if (v.getAttribute("src") !== src) v.src = src;
       sync(onScreen);
     };
-    const phone = window.matchMedia("(max-width: 767px)").matches;
     const onLoad = () => (timer = window.setTimeout(begin, 600));
     if (!phone) begin();
     else if (document.readyState === "complete") onLoad();
@@ -68,7 +72,7 @@ export function Hero({ videoUrl, trustLine, clients, priceLine }: { videoUrl: st
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [videoUrl]);
 
   let word = 0;
   return (
@@ -83,11 +87,7 @@ export function Hero({ videoUrl, trustLine, clients, priceLine }: { videoUrl: st
             loop
             playsInline
             preload="none"
-          >
-            {/* Phones get a lighter 720p cut of the same film. */}
-            {videoUrl.endsWith("/media/video/hero.mp4") && <source src={videoUrl.replace("hero.mp4", "hero-mobile.mp4")} media="(max-width: 767px)" type="video/mp4" />}
-            <source src={videoUrl} type="video/mp4" />
-          </video>
+          />
         ) : (
           <HeroCanvas className="absolute inset-0 size-full" />
         )}
