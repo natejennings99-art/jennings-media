@@ -15,7 +15,7 @@ export function LogoMarquee({ clients }: { clients: Client[] }) {
   const row = (
     <ul className="flex shrink-0 items-center">
       {clients.map((c, i) => (
-        <li key={c.id} className="flex h-20 items-center px-10 text-bone-50/45 transition-colors duration-300 hover:text-bone-50 sm:px-14">
+        <li key={c.id} className="flex h-20 items-center px-10 text-bone-50/50 transition-colors duration-300 hover:text-bone-50 sm:px-14">
           {c.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={c.logo_url} alt={c.name} loading="lazy" className="h-8 w-auto opacity-70 brightness-0 invert transition-opacity hover:opacity-100" />
