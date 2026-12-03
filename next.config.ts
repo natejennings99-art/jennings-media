@@ -45,8 +45,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    // Images are pre-sized in /public/media; resizing them on the fly (especially AVIF) blew past the 512 MB instance limit.
-    unoptimized: true,
+    // Resizing on the fly (especially AVIF) blew past the 512 MB instance limit, so there is no optimizer:
+    // the loader serves pre-sized WebP copies from /public/media/w (scripts/tools/image-variants.mjs)
+    // and every other image as the original file.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "*.supabase.co" },
