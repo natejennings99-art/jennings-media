@@ -59,10 +59,10 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
           </div>
           <div className="col-span-2 sm:col-span-1">
             <p className="label mb-5 text-mist-500">Studio</p>
-            <TransitionLink href="/locations/tampa" className="block text-[15px] text-mist-300 hover:text-bone-50">Tampa, FL</TransitionLink>
-            <TransitionLink href="/locations/st-petersburg" className="block text-[15px] text-mist-300 hover:text-bone-50">St. Petersburg, FL</TransitionLink>
-            <TransitionLink href="/locations/clearwater" className="block text-[15px] text-mist-300 hover:text-bone-50">Clearwater, FL</TransitionLink>
-            <TransitionLink href="/locations/washington-dc" className="block text-[15px] text-mist-300 hover:text-bone-50">Washington, DC</TransitionLink>
+            <TransitionLink href="/locations/tampa" className="block py-1 text-[15px] text-mist-300 hover:text-bone-50 sm:py-0">Tampa, FL</TransitionLink>
+            <TransitionLink href="/locations/st-petersburg" className="block py-1 text-[15px] text-mist-300 hover:text-bone-50 sm:py-0">St. Petersburg, FL</TransitionLink>
+            <TransitionLink href="/locations/clearwater" className="block py-1 text-[15px] text-mist-300 hover:text-bone-50 sm:py-0">Clearwater, FL</TransitionLink>
+            <TransitionLink href="/locations/washington-dc" className="block py-1 text-[15px] text-mist-300 hover:text-bone-50 sm:py-0">Washington, DC</TransitionLink>
             <p className="text-[15px] text-mist-500">{BRAND.locationNote}</p>
             <a href={BRAND.phoneHref} className="mt-4 block text-[15px] text-mist-300 hover:text-bone-50">{BRAND.phone}</a>
             <p className="text-[15px] text-mist-500">{BRAND.hours}</p>
