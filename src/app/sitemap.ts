@@ -3,6 +3,7 @@ import { getPortfolio } from "@/lib/data/public";
 import { AGENCY_SERVICES, ARTICLES } from "@/lib/content/agency";
 import { LOCATIONS } from "@/lib/content/seo";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
+import { EVENT_AREA_PAGES } from "@/lib/content/event-areas";
 import { env } from "@/lib/env";
 
 export const revalidate = 3600;
@@ -32,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...AGENCY_SERVICES.map((s) => ({ url: `${env.siteUrl}/services/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85, ...ownImages(s.image) })),
     ...INDUSTRY_PAGES.map((i) => ({ url: `${env.siteUrl}/industries/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(i.examples[0]?.src) })),
+    ...EVENT_AREA_PAGES.map((a) => ({ url: `${env.siteUrl}/events/${a.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(a.photos[0]?.src) })),
     ...LOCATIONS.map((l) => ({ url: `${env.siteUrl}/locations/${l.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...projects.map((p) => ({
       url: `${env.siteUrl}/work/${p.slug}`,
