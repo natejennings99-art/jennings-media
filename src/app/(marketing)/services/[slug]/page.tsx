@@ -47,6 +47,14 @@ const READING: Record<string, string[]> = {
   "seo-content": ["tampa-listing-media-guide", "tampa-small-business-ads"],
 };
 
+/** Plain-language guides that go deeper on one service. */
+const GUIDES: Record<string, { href: string; label: string }[]> = {
+  "paid-media": [{ href: "/media-buying-tampa", label: "Media buying in Tampa, explained" }],
+  "lead-generation": [{ href: "/media-buying-tampa", label: "Media buying in Tampa, explained" }],
+  "social-media": [{ href: "/short-form-video-tampa", label: "Short-form video in Tampa" }],
+  "content-production": [{ href: "/short-form-video-tampa", label: "Short-form video in Tampa" }],
+};
+
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const s = AGENCY_SERVICES.find((x) => x.slug === slug);
@@ -156,6 +164,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <nav className="gutter pb-20" aria-label="More services">
         <SectionLabel className="mb-6">More services</SectionLabel>
         <div className="flex flex-wrap gap-3">
+          {(GUIDES[s.slug] ?? []).map((g) => (
+            <TransitionLink key={g.href} href={g.href} className="group inline-flex items-center gap-2 rounded-full border border-accent-300/50 px-5 py-2.5 text-[14px] text-accent-300 transition-colors hover:border-accent-300">
+              {g.label}
+              <ArrowUpRight className="size-3.5 transition-transform duration-500 group-hover:rotate-45" />
+            </TransitionLink>
+          ))}
           {AGENCY_SERVICES.filter((x) => x.slug !== slug).map((o) => (
             <TransitionLink key={o.slug} href={`/services/${o.slug}`} className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[14px] text-mist-300 transition-colors hover:border-accent-300 hover:text-bone-50">
               {o.title}

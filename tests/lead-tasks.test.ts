@@ -210,3 +210,30 @@ test("55: the Luxury Presence comparison stays honest and now tells a comparer w
   for (const r of COMPARE_ROWS) assert.doesNotMatch(r.lp, /\d/, `their column has no figures: ${r.label}`);
   assert.match(src("src/app/(marketing)/terms/page.tsx"), /license to use delivered media/, "the licence wording we point to exists");
 });
+
+/* ------------------------------------------------------------------ task 56 */
+
+test("56: media buying and short-form video pages are their own pages, linked and in the sitemap", () => {
+  const sitemap = src("src/app/sitemap.ts");
+  const pages = { "/media-buying-tampa": /Media Buying in Tampa/, "/short-form-video-tampa": /Short-Form Video Content Creation in Tampa/ };
+  for (const [path, title] of Object.entries(pages)) {
+    const s = src(`src/app/(marketing)${path}/page.tsx`);
+    assert.match(s, title, path);
+    assert.match(s, new RegExp(`const PATH = "${path}"`));
+    assert.match(s, /alternates: \{ canonical: PATH \}/);
+    assert.match(s, /faqSchema\(FAQS\)/);
+    assert.match(s, /<CallForm page=\{PATH\}/);
+    assert.equal((s.match(/<PageIntro\b/g) ?? []).length, 1);
+    assert.ok(sitemap.includes(`"${path}"`), `${path} in sitemap`);
+    const linked = FILES.some((f) => !f.includes(`(marketing)${path}/`) && !f.endsWith("sitemap.ts") && src(f.slice(ROOT.length + 1)).includes(`href: "${path}"`));
+    assert.ok(linked, `${path} has an internal link`);
+    // No invented results: no percentages, multipliers or "x leads" claims.
+    assert.doesNotMatch(s, /\d+(\.\d+)?%|\b\d+x\b|\b\d[\d,]* (leads|views|followers|clients)\b/i, `${path} quotes no results`);
+    const title60 = /const TITLE = "([^"]+)"/.exec(s)![1];
+    assert.ok((title60 + ` | ${BRAND.name}`).length <= 60, `${path} title is ${title60.length}`);
+    const d = /const DESCRIPTION = "([^"]+)"/.exec(s)![1];
+    assert.ok(d.length >= 110 && d.length <= 165, `${path} description is ${d.length}`);
+  }
+  // Prices on the media buying page come from plans.ts, never typed in.
+  assert.doesNotMatch(src("src/app/(marketing)/media-buying-tampa/page.tsx"), /\$\d/);
+});
