@@ -51,7 +51,10 @@ const READING: Record<string, string[]> = {
 const GUIDES: Record<string, { href: string; label: string }[]> = {
   "paid-media": [{ href: "/media-buying-tampa", label: "Media buying in Tampa, explained" }],
   "lead-generation": [{ href: "/media-buying-tampa", label: "Media buying in Tampa, explained" }],
-  "social-media": [{ href: "/short-form-video-tampa", label: "Short-form video in Tampa" }],
+  "social-media": [
+    { href: "/short-form-video-tampa", label: "Short-form video in Tampa" },
+    { href: "/instagram-audit", label: "Free 5-point Instagram audit" },
+  ],
   "content-production": [{ href: "/short-form-video-tampa", label: "Short-form video in Tampa" }],
 };
 

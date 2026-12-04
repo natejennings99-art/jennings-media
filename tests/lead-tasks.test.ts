@@ -101,7 +101,7 @@ test("65: without the attribution column the same facts ride under the message a
 });
 
 test("65: every lead form carries the hidden fields, the saver stores them and admin shows them", () => {
-  for (const f of ["agency/call-form", "agency/content-package-form", "agency/inquiry-form", "agency/join-form", "agency/listing-reel-form", "agency/test-reel-form", "booking/shoot-request-form"]) {
+  for (const f of ["agency/call-form", "agency/content-package-form", "agency/inquiry-form", "agency/join-form", "agency/listing-reel-form", "agency/test-reel-form", "agency/offer-form", "booking/shoot-request-form"]) {
     assert.match(src(`src/components/${f}.tsx`), /<AttributionFields \/>/, f);
   }
   assert.match(src("src/app/layout.tsx"), /<AttributionCapture \/>/);
@@ -236,4 +236,72 @@ test("56: media buying and short-form video pages are their own pages, linked an
   }
   // Prices on the media buying page come from plans.ts, never typed in.
   assert.doesNotMatch(src("src/app/(marketing)/media-buying-tampa/page.tsx"), /\$\d/);
+});
+
+/* ------------------------------------------------------- shared offer forms */
+
+test("offer forms: one way to reach them is enough, and each offer asks its own question", async () => {
+  const { offerSchema, fieldErrorsOf } = await import("@/lib/leads/schemas");
+  const { LEAD_OFFERS } = await import("@/lib/content/lead-offers");
+  const ok = offerSchema.safeParse({ offer: "instagram-audit", name: "Maria Lopez", email: "MARIA@example.com", detail: "@mariaskitchen" });
+  assert.ok(ok.success);
+  assert.equal(ok.data.email, "maria@example.com");
+  assert.equal(ok.data.phone, null);
+  assert.ok(offerSchema.safeParse({ offer: "airbnb-bundle", name: "Sam", phone: "(813) 555-0100", detail: "Treasure Island" }).success);
+  const none = offerSchema.safeParse({ offer: "instagram-audit", name: "Maria", detail: "" });
+  assert.ok(!none.success);
+  const e = fieldErrorsOf(none.error);
+  assert.ok(e.phone && e.detail);
+  const ref = offerSchema.safeParse({ offer: "referral", name: "Sam", phone: "8135550100", detail: "Jo at Jo's Cafe" });
+  assert.ok(!ref.success, "a referral needs a way to reach the referred person");
+  assert.ok(fieldErrorsOf(ref.error).second);
+  assert.ok(!offerSchema.safeParse({ offer: "crypto", name: "Sam", phone: "8135550100", detail: "x" }).success);
+  const paths = Object.values(LEAD_OFFERS).map((o) => o.path);
+  assert.equal(new Set(paths).size, paths.length);
+  for (const o of Object.values(LEAD_OFFERS)) assert.ok(has(`src/app/(marketing)${o.path}/page.tsx`), `${o.path} has a page`);
+});
+
+/* ------------------------------------------------------ tasks 62, 80, 84, 85 */
+
+test("62: the Instagram audit has five points, a short form and promises no results", async () => {
+  const { INSTAGRAM_AUDIT } = await import("@/lib/content/bundles");
+  assert.equal(INSTAGRAM_AUDIT.points.length, 5);
+  const page = src("src/app/(marketing)/instagram-audit/page.tsx");
+  assert.match(page, /<OfferForm offer="instagram-audit" \/>/);
+  assert.match(JSON.stringify(INSTAGRAM_AUDIT.faqs), /cannot promise/);
+  assert.doesNotMatch(JSON.stringify(INSTAGRAM_AUDIT), /\d+ ?%|\bdouble\b|guarantee/i);
+});
+
+test("80: the referral page has a form and no invented reward", async () => {
+  const { REFERRAL } = await import("@/lib/content/bundles");
+  assert.equal(REFERRAL.reward, null, "no reward until the owner sets one");
+  const page = src("src/app/(marketing)/referral/page.tsx");
+  assert.match(page, /<OfferForm offer="referral" \/>/);
+  assert.match(page, /\[REWARD\]/);
+  assert.doesNotMatch(JSON.stringify(REFERRAL), /\$\d/);
+});
+
+test("84-85: bundle pages use Tampa Maids' real prices, a [PRICE] bundle price and no forbidden claims", async () => {
+  const { TAMPA_MAIDS, BUNDLE_PRICE, AIRBNB_BUNDLE, REALTOR_BUNDLE, RELATIONSHIP } = await import("@/lib/content/bundles");
+  assert.deepEqual(BUNDLE_PRICE, { airbnb: null, realtor: null });
+  // When the Tampa Maids price file is on this machine, the numbers must match it exactly.
+  const file = "/Users/nathanieljennings/Cleaning Business/business.json";
+  if (existsSync(file)) {
+    const services = (JSON.parse(readFileSync(file, "utf8")) as { services: { id: string; price_min?: number; price_max?: number }[] }).services;
+    const str = services.find((x) => x.id === "str")!;
+    const move = services.find((x) => x.id === "move")!;
+    assert.deepEqual(TAMPA_MAIDS.turnover, { min: str.price_min! / 100, max: str.price_max! / 100 });
+    assert.deepEqual(TAMPA_MAIDS.moveOut, { min: move.price_min! / 100, max: move.price_max! / 100 });
+  }
+  const pages = { airbnb: src("src/app/(marketing)/airbnb-photos-and-cleaning/page.tsx"), realtor: src("src/app/(marketing)/listing-media-and-pre-sale-clean/page.tsx") };
+  const content = src("src/lib/content/bundles.ts").replace(/\/\*\*[\s\S]*?\*\//g, "");
+  for (const [k, page] of Object.entries(pages)) {
+    assert.match(page, new RegExp(`<OfferForm offer="${k}-bundle" />`));
+    assert.match(page, /tierPriceLabel\(\{ price: null \}/, `${k} shows [PRICE] until a bundle price is set`);
+    assert.match(page, /\{RELATIONSHIP\}/, `${k} says who does and bills what`);
+    assert.doesNotMatch(page.replace(/\/\*\*[\s\S]*?\*\//g, "") + content, /insured|bonded|licen[sc]ed|background[- ]check/i, `${k}: no insured/bonded/licensed/background-checked claim`);
+    assert.doesNotMatch(page, /\$\d/, `${k}: no price typed into the page`);
+  }
+  assert.match(RELATIONSHIP, /separate company with the same owner/);
+  assert.notEqual(AIRBNB_BUNDLE.intro, REALTOR_BUNDLE.intro);
 });
