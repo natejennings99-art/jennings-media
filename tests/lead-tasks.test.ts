@@ -141,3 +141,53 @@ test("88: the weekly report is plain text tables by source and by form", async (
   assert.doesNotMatch(script, /process\.exit\([1-9]/, "never exits with an error code");
   assert.match(src("package.json"), /"report:leads"/);
 });
+
+/* ------------------------------------------------------------------ task 54 */
+
+test("54: three event area pages, each with its own venues, event types, notes and questions", async () => {
+  const { EVENT_AREA_PAGES } = await import("@/lib/content/event-areas");
+  const { CALL_PAGES } = await import("@/lib/content/call");
+  assert.deepEqual(EVENT_AREA_PAGES.map((a) => a.slug).sort(), ["brandon", "town-n-country", "westchase"]);
+  const all = (pick: (a: (typeof EVENT_AREA_PAGES)[number]) => string[]) => EVENT_AREA_PAGES.flatMap(pick);
+  const unique = (xs: string[], what: string) => assert.equal(new Set(xs).size, xs.length, `${what} repeat across pages`);
+  unique(EVENT_AREA_PAGES.map((a) => a.seoTitle), "titles");
+  unique(EVENT_AREA_PAGES.map((a) => a.description), "descriptions");
+  unique(EVENT_AREA_PAGES.map((a) => a.intro), "intros");
+  unique(all((a) => a.places.map((p) => p.name)), "venues");
+  unique(all((a) => a.places.map((p) => p.plan)), "venue notes");
+  unique(all((a) => a.eventTypes.map((t) => t.body)), "event type copy");
+  unique(all((a) => a.notes), "planning notes");
+  unique(all((a) => a.photos.map((p) => p.src)), "photos");
+  unique(all((a) => a.faqs.filter((f) => !/cost/i.test(f.q)).map((f) => f.a)), "answers");
+  for (const a of EVENT_AREA_PAGES) {
+    assert.ok((a.seoTitle + ` | ${BRAND.name}`).length <= 60, `${a.slug} title`);
+    assert.ok(a.description.length >= 110 && a.description.length <= 165, `${a.slug} description is ${a.description.length}`);
+    assert.ok(a.places.length >= 4 && a.eventTypes.length >= 4 && a.faqs.length >= 4, a.slug);
+    assert.ok(CALL_PAGES.includes(`/events/${a.slug}`), `${a.slug} carries the call form`);
+    for (const p of a.photos) assert.ok(has(`public${p.src}`), `${p.src} is missing`);
+    assert.match(a.photosCaption, /were not in/, `${a.slug} says the photos were shot elsewhere`);
+    assert.doesNotMatch(JSON.stringify(a), /\$\d|\b\d+ ?% |five[- ]star|award-winning|#1/i, `${a.slug} has no prices or boasts`);
+  }
+  const page = src("src/app/(marketing)/events/[area]/page.tsx");
+  assert.match(page, /They are not our clients/);
+  assert.match(page, /alternates: \{ canonical: `\/events\/\$\{a\.slug\}` \}/);
+  assert.match(src("src/app/sitemap.ts"), /EVENT_AREA_PAGES\.map/);
+  assert.match(src("src/app/(marketing)/events/page.tsx"), /href=\{`\/events\/\$\{area\.slug\}`\}/, "the events hub links to each area page");
+});
+
+/* ----------------------------------------------------------------- task 83b */
+
+test("83b: the DC page leads with reasons to book, its own work and DC-only links", async () => {
+  const { LOCATIONS } = await import("@/lib/content/seo");
+  const dc = LOCATIONS.find((l) => l.slug === "washington-dc")!;
+  assert.ok((dc.seoTitle + ` | ${BRAND.name}`).length <= 60);
+  assert.ok(dc.description.replace("{price}", "Photos from $175 · packages from $250").length <= 160);
+  assert.ok((dc.highlights ?? []).length >= 5);
+  assert.ok(dc.faqs.length >= 6);
+  assert.ok(dc.work.length >= 3);
+  assert.deepEqual((dc.links ?? []).map((l) => l.href), ["/work", "/events", "/test-reel"]);
+  assert.doesNotMatch(JSON.stringify(dc.links), /free-listing-reel/, "the Tampa-only reel offer is not pushed on DC");
+  const page = src("src/app/(marketing)/locations/[city]/page.tsx");
+  assert.ok(page.indexOf("{local.length > 0 && workSection}") < page.indexOf("loc-services-title"), "local work sits above the price list");
+  assert.match(page, /l\.highlights\.map/);
+});

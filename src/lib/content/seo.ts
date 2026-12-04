@@ -121,6 +121,10 @@ export type Location = {
   market: string[];
   faqs: Faq[];
   work: string[];
+  /** Short reasons to book, shown near the top. Only things said elsewhere on the site. */
+  highlights?: string[];
+  /** Extra links for this city's visitors (other offers that apply here). */
+  links?: { href: string; label: string }[];
 };
 
 const TRAVEL_FL = "Inside our core Tampa Bay area there's no travel fee. Addresses farther out add a small per-mile fee, and the exact total is shown before you pay.";
@@ -251,11 +255,12 @@ export const LOCATIONS: Location[] = [
       "Westchase sits northwest of Tampa International, so drone shoots in parts of the area need an airspace check and sometimes FAA authorization. We check every address before booking.",
     ],
     faqs: [
-      { q: "Do you shoot events in Westchase?", a: "Yes. We photograph and film corporate events, team outings and community nights across northwest Tampa. See our event page for examples and how booking works." },
+      { q: "Do you shoot events in Westchase?", a: "Yes. We photograph and film corporate events, team outings and community nights across northwest Tampa. See our Westchase event photography page (/events/westchase) for local venues and how booking works." },
       { q: "Do you include a floor plan?", a: "Floor plans are included in every package and can be added to a photo-only booking. They help buyers compare homes with similar builder layouts." },
       { q: "Is there a travel fee to Westchase?", a: TRAVEL_FL },
     ],
     work: [],
+    links: [{ href: "/events/westchase", label: "Westchase event photography" }],
   },
   {
     slug: "washington-dc",
@@ -263,8 +268,23 @@ export const LOCATIONS: Location[] = [
     locality: "Washington",
     region: "DC",
     short: "DC",
-    seoTitle: "DC Real Estate Photography & Listing Video",
-    description: "Real estate photography, listing films and vertical reels across Washington, DC, Northern Virginia and Maryland. {price}.",
+    // Dec 2026: the most-viewed page on the site. Title leads with "photographer" (what agents
+    // type) and the description ends with a way to act.
+    seoTitle: "DC Real Estate Photographer & Listing Video",
+    description: "Listing photos by the next morning, films and vertical reels in DC, Northern Virginia and Maryland. {price}. Call or text to book.",
+    highlights: [
+      "Shooting DC, Northern Virginia and Maryland listings since 2024. The films on this page were shot here.",
+      "Photos delivered the next morning, sized for the MLS. Films and reels in about 48 hours.",
+      "A vertical reel for Instagram, TikTok and Shorts comes with every film.",
+      "Rowhouses and condos photographed true to size, with straight lines and natural window light.",
+      "No travel fee inside the District. Your full price is shown before you pay.",
+      "We check the drone rules for every address. Most of DC is a no-fly zone, so we plan the film from the ground.",
+    ],
+    links: [
+      { href: "/work", label: "See all DC work" },
+      { href: "/events", label: "DC event photo & video" },
+      { href: "/test-reel", label: "DC venues: free test reel" },
+    ],
     headline: "DC real estate photography & listing video.",
     intro: "We've been filming and photographing listings across Washington, D.C., Northern Virginia and Maryland since 2024, from Great Falls estates to rowhouses and penthouses in the District. Most of the films on this site were shot here. We also make content for DMV brands and events.",
     areas: ["Washington, DC", "Arlington", "Alexandria", "Falls Church", "McLean", "Great Falls", "Fairfax", "Leesburg", "Dumfries", "Bethesda", "Silver Spring", "Takoma Park"],
@@ -280,6 +300,9 @@ export const LOCATIONS: Location[] = [
       { q: "Can you fly a drone in DC?", a: "Usually not. Most of the District and nearby Virginia and Maryland sit inside the Washington DC Flight Restricted Zone. We check every address before booking and shoot from the ground where flying isn't allowed." },
       { q: "Is there a travel fee in the DMV?", a: "There's no travel fee inside the District. Addresses farther out in Virginia and Maryland may add a small per-mile fee, shown before you pay." },
       { q: "Do you make vertical reels for DC listings?", a: "Yes. Alongside the widescreen film we cut a 9:16 reel for Instagram, TikTok and Shorts." },
+      { q: "How do I book a shoot in DC?", a: "Send the address and a time that works on the booking page, or call or text us. We confirm within one business day." },
+      { q: "How fast do I get my photos and film?", a: "Photos are delivered the next morning, ready for the MLS. Films and reels take about 48 hours." },
+      { q: "Do you shoot condos and rowhouses with tight rooms?", a: "Yes, that is most of what we shoot in the District. We choose lenses that keep rooms looking true to size and use the window light the home has." },
     ],
     work: ["great-falls-estate", "2933-north-fairmont-street", "tunlaw-penthouse", "district-cup"],
   },
