@@ -191,3 +191,22 @@ test("83b: the DC page leads with reasons to book, its own work and DC-only link
   assert.ok(page.indexOf("{local.length > 0 && workSection}") < page.indexOf("loc-services-title"), "local work sits above the price list");
   assert.match(page, /l\.highlights\.map/);
 });
+
+/* ------------------------------------------------------------------ task 55 */
+
+test("55: the Luxury Presence comparison stays honest and now tells a comparer what to do next", async () => {
+  const { COMPARE_FAQ, COMPARE_ROWS, COMPARE_CHECKED, COMPARE_BOTH_STEPS } = await import("@/lib/content/compare");
+  const page = src("src/app/(marketing)/luxury-presence-alternative/page.tsx");
+  assert.match(page, /title: "Luxury Presence vs Jennings Media"/);
+  assert.match(page, /\{COMPARE_SOURCE\}/, "names the source for their column");
+  assert.match(page, /\{COMPARE_CHECKED\}/, "says when it was checked");
+  assert.match(COMPARE_CHECKED, /^\w+ \d{1,2}, 20\d\d$/);
+  for (const id of ["deliver-title", "both-title"]) assert.ok(page.includes(id), id);
+  assert.match(page, /<BookCtaRow \/>/);
+  assert.ok(COMPARE_FAQ.length >= 7 && COMPARE_ROWS.length >= 5 && COMPARE_BOTH_STEPS.length === 3);
+  const everything = JSON.stringify([COMPARE_FAQ, COMPARE_ROWS, COMPARE_BOTH_STEPS]) + page;
+  // No numbers, rankings or put-downs about them; no claim that clients own the copyright (see /terms).
+  assert.doesNotMatch(everything, /own(s|ed)? (the files )?outright|cheaper than|better than|overpriced|rip-?off|\$\d[\d,]* (a|per) month/i);
+  for (const r of COMPARE_ROWS) assert.doesNotMatch(r.lp, /\d/, `their column has no figures: ${r.label}`);
+  assert.match(src("src/app/(marketing)/terms/page.tsx"), /license to use delivered media/, "the licence wording we point to exists");
+});
