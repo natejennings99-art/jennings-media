@@ -11,7 +11,7 @@ export const CALL_TOPICS = ["Photo", "Video", "Social content", "Not sure yet"] 
 
 /** Pages that carry the form. The lead is saved with the page it came from. */
 /** Other landing pages that end in the call form (kept in one list so the validator knows them). */
-export const CALL_LANDING_PAGES = ["/media-buying-tampa", "/short-form-video-tampa", "/packages", "/links"] as const;
+export const CALL_LANDING_PAGES = ["/media-buying-tampa", "/short-form-video-tampa", "/packages"] as const;
 
 export const CALL_PAGES = ["/book-a-call", ...INDUSTRY_PAGES.map((i) => `/industries/${i.slug}`), ...EVENT_AREA_PAGES.map((a) => `/events/${a.slug}`), ...CALL_LANDING_PAGES] as [string, ...string[]];
 

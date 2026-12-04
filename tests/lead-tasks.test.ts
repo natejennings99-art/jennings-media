@@ -214,7 +214,7 @@ test("55: the Luxury Presence comparison stays honest and now tells a comparer w
 /* ------------------------------------------------------------------ task 56 */
 
 test("56: media buying and short-form video pages are their own pages, linked and in the sitemap", () => {
-  const sitemap = src("src/app/sitemap.ts");
+  const sitemap = src("src/app/sitemap.ts") + src("src/lib/content/site-pages.ts");
   const pages = { "/media-buying-tampa": /Media Buying in Tampa/, "/short-form-video-tampa": /Short-Form Video Content Creation in Tampa/ };
   for (const [path, title] of Object.entries(pages)) {
     const s = src(`src/app/(marketing)${path}/page.tsx`);
@@ -304,4 +304,74 @@ test("84-85: bundle pages use Tampa Maids' real prices, a [PRICE] bundle price a
   }
   assert.match(RELATIONSHIP, /separate company with the same owner/);
   assert.notEqual(AIRBNB_BUNDLE.intro, REALTOR_BUNDLE.intro);
+});
+
+/* ------------------------------------------------------------------ task 60 */
+
+test("60: the homepage shows one Book a call button at the top on phones", () => {
+  const header = src("src/components/marketing/site-header.tsx");
+  const block = /\{pathname === "\/" && !open && \(([\s\S]*?)\)\}/.exec(header)?.[1] ?? "";
+  assert.match(block, /data-home-call/, "homepage-only button");
+  assert.match(block, /href=\{BRAND\.callHref\}/);
+  assert.match(block, /Book a call/);
+  assert.match(block, /md:hidden/, "phones only: bigger screens already have the nav button");
+  assert.match(block, /\bh-12\b/, "48px tall, easy to tap");
+  assert.equal((header.match(/data-home-call/g) ?? []).length, 1, "only one");
+  // The menu button must not be pushed off a narrow screen.
+  assert.match(header, /size-12 shrink-0 place-items-center/);
+});
+
+/* ------------------------------------------------------------------ task 61 */
+
+test("61: every lead form tells a phone visitor what happened after they tap send", () => {
+  const forms = ["agency/call-form", "agency/content-package-form", "agency/inquiry-form", "agency/join-form", "agency/listing-reel-form", "agency/test-reel-form", "agency/offer-form", "booking/shoot-request-form"];
+  for (const f of forms) assert.match(src(`src/components/${f}.tsx`), /<FormFeedback state=\{state\}/, f);
+  const fb = src("src/components/agency/form-feedback.tsx");
+  assert.match(fb, /role="alert"/, "errors are listed next to the button");
+  assert.match(fb, /\[aria-invalid="true"\]/, "jumps to the first field that needs fixing");
+  assert.match(fb, /scrollIntoView/);
+  assert.match(fb, /prefers-reduced-motion/);
+  // A long email address must wrap inside a 375px screen.
+  assert.match(src("src/components/agency/lead-handoff.tsx"), /break-all/);
+});
+
+/* ------------------------------------------------------------------ task 63 */
+
+test("63: the packages page is a hidden draft with three packages and no invented prices", async () => {
+  const { DRAFT_PACKAGES, PACKAGES_PAGE_LIVE, packagePriceLabel } = await import("@/lib/content/packages-draft");
+  assert.equal(DRAFT_PACKAGES.length, 3);
+  assert.equal(new Set(DRAFT_PACKAGES.map((p) => p.slug)).size, 3);
+  assert.equal(DRAFT_PACKAGES.filter((p) => p.recommended).length, 1);
+  for (const p of DRAFT_PACKAGES) {
+    assert.ok(p.includes.length >= 3, p.slug);
+    if (!PACKAGES_PAGE_LIVE) assert.equal(p.price, null, `${p.slug}: no price until the owner sets one`);
+  }
+  assert.equal(packagePriceLabel({ price: null }), "[PRICE]");
+  assert.equal(packagePriceLabel({ price: 1200 }), "$1,200");
+  const page = src("src/app/(marketing)/packages/page.tsx");
+  assert.match(page, /PACKAGES_PAGE_LIVE \? \{\} : \{ robots: \{ index: false, follow: false \} \}/);
+  assert.doesNotMatch(page, /\$\d/, "no dollar amounts typed into the page");
+  assert.match(page, /data-draft-banner/, "the page says it is a draft");
+  if (!PACKAGES_PAGE_LIVE) {
+    // Hidden: not in the sitemap, the all-pages list, the nav or any other page.
+    assert.doesNotMatch(src("src/lib/content/site-pages.ts") + src("src/app/sitemap.ts") + src("src/lib/brand.ts"), /"\/packages"/);
+    const linked = FILES.map((f) => f.slice(ROOT.length + 1)).filter((f) => !f.includes("(marketing)/packages/") && /href(=|: )"\/packages"/.test(src(f)));
+    assert.deepEqual(linked, []);
+  }
+});
+
+/* ------------------------------------------------------------------ task 66 */
+
+test("66: /links has three big links for the Instagram bio and stays out of Google", () => {
+  const page = src("src/app/(marketing)/links/page.tsx");
+  const main = /const MAIN_LINKS = \[([\s\S]*?)\] as const/.exec(page)![1];
+  assert.equal((main.match(/href:/g) ?? []).length, 3);
+  assert.match(main, /BRAND\.callHref/);
+  assert.match(main, /"\/free-listing-reel"/);
+  assert.match(main, /"\/work"/);
+  assert.match(page, /robots: \{ index: false, follow: true \}/);
+  assert.match(page, /BRAND\.phoneHref/);
+  assert.match(page, /utm_source=instagram&utm_medium=social&utm_campaign=bio/, "the bio URL to use is written down");
+  assert.doesNotMatch(src("src/lib/content/site-pages.ts"), /"\/links"/);
+  for (const href of [...page.matchAll(/href: "(\/[a-z-]+)"/g)].map((m) => m[1])) assert.ok(has(`src/app/(marketing)${href}/page.tsx`), `${href} exists`);
 });

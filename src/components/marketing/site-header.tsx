@@ -45,8 +45,8 @@ export function SiteHeader({ email, socials }: { email: string | null; socials: 
           scrolled && !open ? "border-b border-white/[0.06] bg-ink-950/65 backdrop-blur-xl" : "border-b border-transparent"
         )}
       >
-        <div className={cn("flex items-center justify-between gap-6 transition-[height] duration-500 ease-(--ease-expo)", scrolled ? "h-16" : "h-20 sm:h-24")}>
-          <TransitionLink href="/" aria-label={`${BRAND.name} — home`} className="relative z-10" onClick={close}>
+        <div className={cn("flex items-center justify-between gap-2 transition-[height] sm:gap-6 duration-500 ease-(--ease-expo)", scrolled ? "h-16" : "h-20 sm:h-24")}>
+          <TransitionLink href="/" aria-label={`${BRAND.name} — home`} className="relative z-10 min-w-0" onClick={close}>
             <Logo />
           </TransitionLink>
 
@@ -72,13 +72,24 @@ export function SiteHeader({ email, socials }: { email: string | null; socials: 
             </Magnetic>
           </nav>
 
+          {/* Phones, homepage only: the one clear action sits at the very top, next to the menu. */}
+          {pathname === "/" && !open && (
+            <TransitionLink
+              href={BRAND.callHref}
+              data-home-call
+              className="relative z-10 ml-auto inline-flex h-12 shrink-0 items-center rounded-full bg-accent-300 px-3.5 text-[12px] font-bold whitespace-nowrap text-ink-950 uppercase md:hidden"
+            >
+              Book a call
+            </TransitionLink>
+          )}
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative z-10 grid size-12 place-items-center rounded-full bg-bone-50 text-ink-950 lg:hidden"
+            className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-bone-50 text-ink-950 lg:hidden"
           >
             <span className="relative block h-3 w-5">
               <span className={cn("absolute left-0 h-[2px] w-full bg-current transition-all duration-500 ease-(--ease-expo)", open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0")} />

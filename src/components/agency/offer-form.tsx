@@ -1,5 +1,6 @@
 "use client";
 
+import { FormFeedback } from "@/components/agency/form-feedback";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitOffer } from "@/app/(marketing)/offer-actions";
@@ -34,6 +35,7 @@ export function OfferForm({ offer: key }: { offer: LeadOfferKey }) {
   if (state?.ok) {
     return (
       <div className="flex min-h-[18rem] flex-col justify-center" role="status">
+        <FormFeedback state={state} />
         <span className="grid size-16 place-items-center rounded-full bg-accent-300 text-ink-950">
           <Check className="size-8" strokeWidth={2.5} />
         </span>
@@ -116,6 +118,7 @@ export function OfferForm({ offer: key }: { offer: LeadOfferKey }) {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormFeedback state={state} />
       <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );

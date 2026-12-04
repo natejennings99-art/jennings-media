@@ -13,7 +13,7 @@ export function LeadHandoff({ subject, lines }: { subject: string; lines: string
       <p className="mt-2 text-[15px] leading-relaxed text-mist-300">
         We could not confirm that this form was saved on our side. One tap sends it by text or email, with your details already filled in. Or call{" "}
         <a href={BRAND.phoneHref} className="whitespace-nowrap text-bone-50 underline underline-offset-4">{BRAND.phone}</a>
-        {BRAND.email ? <> or write to <span className="break-all text-bone-50">{BRAND.email}</span></> : null}.
+        {BRAND.email ? <> or write to <span className="inline-block max-w-full break-all text-bone-50">{BRAND.email}</span></> : null}.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <a href={`${sms}?&body=${encodeURIComponent(`${subject}\n${body}`)}`} className={button}>

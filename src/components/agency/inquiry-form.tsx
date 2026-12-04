@@ -1,5 +1,6 @@
 "use client";
 
+import { FormFeedback } from "@/components/agency/form-feedback";
 import { AttributionFields } from "@/components/analytics/attribution";
 import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
@@ -50,6 +51,7 @@ export function InquiryForm() {
   if (state?.ok) {
     return (
       <div className="flex min-h-[32rem] flex-col justify-center" role="status">
+        <FormFeedback state={state} />
         <span className="grid size-20 animate-fade-up place-items-center rounded-full bg-accent-300 text-ink-950">
           <Check className="size-9" strokeWidth={2.5} />
         </span>
@@ -174,6 +176,7 @@ export function InquiryForm() {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormFeedback state={state} />
       <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
