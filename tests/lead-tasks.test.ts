@@ -375,3 +375,33 @@ test("66: /links has three big links for the Instagram bio and stays out of Goog
   assert.doesNotMatch(src("src/lib/content/site-pages.ts"), /"\/links"/);
   for (const href of [...page.matchAll(/href: "(\/[a-z-]+)"/g)].map((m) => m[1])) assert.ok(has(`src/app/(marketing)${href}/page.tsx`), `${href} exists`);
 });
+
+/* ------------------------------------------------------------------ task 57 */
+
+test("57: one page list feeds both sitemaps, and every fixed page is linked from the all-pages page", () => {
+  const sitemap = src("src/app/sitemap.ts");
+  const html = src("src/app/(marketing)/site-map/page.tsx");
+  assert.match(sitemap, /SITE_PAGES\.map/);
+  assert.match(html, /SITE_PAGES\.filter/);
+  for (const list of ["AGENCY_SERVICES", "INDUSTRY_PAGES", "EVENT_AREA_PAGES", "LOCATIONS", "ARTICLES", "getPortfolio"]) {
+    assert.ok(sitemap.includes(list), `sitemap.xml has ${list}`);
+    assert.ok(html.includes(list), `/site-map has ${list}`);
+  }
+  assert.match(src("src/components/marketing/site-footer.tsx"), /href="\/site-map"/, "linked from the footer of every page");
+});
+
+test("57: every listed page exists, is listed once, and has a real link from another page", async () => {
+  const { SITE_PAGES, SITE_GROUPS } = await import("@/lib/content/site-pages");
+  assert.equal(new Set(SITE_PAGES.map((p) => p.path)).size, SITE_PAGES.length, "no page twice");
+  const elsewhere = FILES.map((f) => f.slice(ROOT.length + 1)).filter((f) => !/site-pages\.ts$|sitemap\.ts$|site-map\/page\.tsx$/.test(f));
+  for (const p of SITE_PAGES) {
+    assert.ok(SITE_GROUPS.includes(p.group), p.path);
+    if (p.path === "") continue;
+    const file = has(`src/app/(marketing)${p.path}/page.tsx`) ? `src/app/(marketing)${p.path}/page.tsx` : `src/app${p.path}/page.tsx`;
+    assert.ok(has(file), `${p.path} has a page`);
+    assert.doesNotMatch(src(file), /index: false/, `${p.path} is not noindex`);
+    // Apart from the all-pages list, some other page (or shared menu) must link to it.
+    const quoted = new RegExp(`(href=|href: |path: )"${p.path}"`);
+    assert.ok(elsewhere.some((f) => f !== file && quoted.test(src(f))), `${p.path} has a link besides the all-pages list`);
+  }
+});

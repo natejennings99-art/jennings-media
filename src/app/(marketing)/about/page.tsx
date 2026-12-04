@@ -89,6 +89,13 @@ export default async function AboutPage() {
             </TransitionLink>
             .
           </p>
+          <p>
+            Most of our work comes from people telling other people. Know a business or an agent who needs photos or video?{" "}
+            <TransitionLink href="/referral" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              Send them our way
+            </TransitionLink>
+            .
+          </p>
         </div>
       </section>
 
