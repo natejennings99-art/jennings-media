@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FormBackup } from "@/components/agency/form-backup";
 import Link from "next/link";
 import { Logo } from "@/components/ui/misc";
 import { IMAGES } from "@/lib/content/images";
@@ -11,7 +12,10 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <Link href="/" aria-label="Home">
           <Logo />
         </Link>
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">{children}</div>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
+          {children}
+          <FormBackup className="mt-10" />
+        </div>
         <p className="text-[12px] text-mist-600">© {new Date().getFullYear()} {BRAND.name}</p>
       </div>
       <div className="relative hidden overflow-hidden lg:block">

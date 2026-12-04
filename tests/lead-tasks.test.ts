@@ -1,0 +1,43 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { BRAND } from "@/lib/brand";
+
+/** Tests for the December 2026 lead tasks (51 onward). Mostly source checks, like seo-pages.test.ts. */
+const ROOT = process.cwd();
+const src = (p: string) => readFileSync(join(ROOT, p), "utf8");
+const has = (p: string) => existsSync(join(ROOT, p));
+
+function allSources(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? allSources(p) : /\.tsx?$/.test(f) ? [p] : [];
+  });
+}
+const FILES = allSources(join(ROOT, "src"));
+
+/* ------------------------------------------------------------------ task 51 */
+
+test("51: every form outside the admin shows the backup phone and email", () => {
+  // Forms whose backup line is rendered by a parent instead of the form file itself.
+  const coveredByParent: Record<string, string> = {
+    "src/components/auth/login-form.tsx": "src/app/(auth)/layout.tsx",
+    "src/app/(auth)/forgot-password/page.tsx": "src/app/(auth)/layout.tsx",
+    "src/app/(auth)/update-password/page.tsx": "src/app/(auth)/layout.tsx",
+  };
+  const withForms = FILES.map((f) => f.slice(ROOT.length + 1)).filter((f) => !/\/admin\/|components\/ui\//.test(f) && /<form\b/.test(src(f)));
+  assert.ok(withForms.length >= 10, "found the forms");
+  for (const f of withForms) {
+    // Everything in the signed-in client dashboard sits inside one shell that carries the line.
+    const where = /(app|components)\/dashboard\//.test(f) ? "src/components/dashboard/shell.tsx" : (coveredByParent[f] ?? f);
+    assert.match(src(where), /<FormBackup\b/, `${f} has no backup contact line`);
+  }
+  const backup = src("src/components/agency/form-backup.tsx");
+  for (const needle of ["BRAND.phone", "BRAND.phoneHref", "BRAND.email"]) assert.ok(backup.includes(needle), needle);
+  assert.match(BRAND.phoneHref, /^tel:\+1\d{10}$/);
+  assert.match(BRAND.email, /@/);
+  // The "could not be saved" hand-off also shows the number and the address in plain text.
+  const handoff = src("src/components/agency/lead-handoff.tsx");
+  assert.ok(handoff.includes("{BRAND.phone}") && handoff.includes("{BRAND.email}"));
+});

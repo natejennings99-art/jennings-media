@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { requestShoot } from "@/app/book/request-actions";
@@ -82,6 +83,7 @@ export function ShootRequestForm({ pkg, sqft }: { pkg?: string; sqft?: string })
           <ArrowUpRight className="size-4" />
         </span>
       </button>
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

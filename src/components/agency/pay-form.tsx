@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { startPayment } from "@/app/(marketing)/pay/actions";
@@ -69,6 +70,7 @@ export function PayForm({ enabled, email, cancelled }: { enabled: boolean; email
           <Lock className="size-3.5" /> Card, Apple Pay & Google Pay via Stripe
         </span>
       </div>
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitContentPackageCall } from "@/app/(marketing)/content-package/actions";
@@ -100,6 +101,7 @@ export function ContentPackageForm() {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

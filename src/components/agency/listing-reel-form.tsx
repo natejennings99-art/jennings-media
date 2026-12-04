@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitListingReel } from "@/app/(marketing)/free-listing-reel/actions";
@@ -150,6 +151,7 @@ export function ListingReelForm() {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

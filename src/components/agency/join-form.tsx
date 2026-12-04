@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitJoin } from "@/app/(marketing)/join/actions";
@@ -168,6 +169,7 @@ export function JoinForm() {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }
