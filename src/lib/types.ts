@@ -630,6 +630,8 @@ export interface ContactLead {
   status: "new" | "contacted" | "qualified" | "won" | "lost" | "spam";
   customer_id: string | null;
   source_path: string | null;
+  /** UTM tags, referrer and landing page (migration 20261203000100). Missing on older databases. */
+  attribution?: Record<string, string> | null;
   admin_notes: string | null;
   created_at: string;
 }
@@ -655,6 +657,8 @@ export interface CreatorApplicant {
   status: CreatorStatus;
   admin_notes: string | null;
   source_path: string | null;
+  /** UTM tags, referrer and landing page (migration 20261203000100). */
+  attribution?: Record<string, string> | null;
   created_at: string;
   updated_at: string;
 }

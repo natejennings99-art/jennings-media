@@ -10,6 +10,8 @@ import { adminRecipients, brandOf, sendLogged } from "@/lib/notifications";
 import { adminNewLead } from "@/lib/email/templates";
 import { clientIp, hashIp, rateLimit } from "@/lib/rate-limit";
 import { LISTING_AREAS, LISTING_TIMING } from "@/lib/content/listing-reel";
+import { attributionLines, parseAttribution } from "@/lib/leads/attribution";
+import { attributionForLog, saveContactLead } from "@/lib/leads/deliver";
 import type { ActionResult } from "@/lib/types";
 
 const NEED = "Free 30-second listing reel";
@@ -39,6 +41,7 @@ export async function submitListingReel(_: unknown, form: FormData): Promise<Act
     return { ok: false, error: "A few details need attention.", fieldErrors };
   }
   const data = parsed.data;
+  const attribution = parseAttribution(Object.fromEntries(form));
   const first = data.name.split(" ")[0];
   // Honeypot + "submitted in under 3 seconds" → quietly succeed for bots.
   if (data.website || (data.startedAt && Date.now() - data.startedAt < 3000)) return { ok: true, data: { name: first } };
@@ -65,7 +68,7 @@ export async function submitListingReel(_: unknown, form: FormData): Promise<Act
       sendLogged(
         "admin_new_lead",
         adminRecipients(settings),
-        adminNewLead(brandOf(settings), { name: data.name, email: data.email ?? "", phone: data.phone, company: data.brokerage, reason: "listing_reel", message, adminUrl }),
+        adminNewLead(brandOf(settings), { name: data.name, email: data.email ?? "", phone: data.phone, company: data.brokerage, reason: "listing_reel", message: [message, ...attributionLines(attribution)].join("\n"), adminUrl }),
         { replyTo: data.email }
       )
     );
@@ -74,7 +77,7 @@ export async function submitListingReel(_: unknown, form: FormData): Promise<Act
   // nightly command-center task harvests these from Render's logs), plus email once Resend is set.
   if (!features.supabaseAdmin) {
     console.log(
-      `[lead] ${JSON.stringify({ at: new Date().toISOString(), source: "/free-listing-reel", name: data.name, company: data.brokerage, email: data.email, phone: data.phone, need: NEED, services: ["Content Production"], budget: null, address: data.address, area: data.area, timing, instagram, message })}`
+      `[lead] ${JSON.stringify({ at: new Date().toISOString(), source: "/free-listing-reel", name: data.name, company: data.brokerage, email: data.email, phone: data.phone, need: NEED, services: ["Content Production"], budget: null, address: data.address, area: data.area, timing, instagram, message, ...attributionForLog(attribution) })}`
     );
     if (features.email) notify(data.email ? `mailto:${data.email}` : `${env.siteUrl}/admin/leads`);
     return { ok: true, data: { name: first, delivered: features.email } };
@@ -85,27 +88,13 @@ export async function submitListingReel(_: unknown, form: FormData): Promise<Act
   const { count } = await db.from("contact_leads").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gt("created_at", new Date(Date.now() - 3600_000).toISOString());
   if ((count ?? 0) >= 5) return { ok: false, error: "You've sent a few requests already — we'll be in touch soon." };
 
-  const { data: existing } = data.email ? await db.from("customers").select("id").ilike("email", data.email).maybeSingle() : { data: null };
-  const { data: lead, error } = await db
-    .from("contact_leads")
-    .insert({
-      name: data.name,
-      company: data.brokerage,
-      email: data.email ?? "",
-      phone: data.phone,
-      reason: "project",
-      need: NEED,
-      services: ["Content Production"],
-      budget: null,
-      message,
-      customer_id: existing?.id ?? null,
-      source_path: "/free-listing-reel",
-      ip_hash: ipHash,
-    })
-    .select("id")
-    .single();
-  if (error) return { ok: false, error: "Something went wrong. Please try again." };
-
-  notify(`${env.siteUrl}/admin/leads?focus=${lead.id}`);
-  return { ok: true, data: { name: first } };
+  // Shared saver: tries the attribution column, falls back to a footer under the message, and
+  // if the insert fails outright keeps the lead in the "[lead]" log instead of bouncing it.
+  const { id, saved } = await saveContactLead(
+    { name: data.name, company: data.brokerage, email: data.email ?? "", phone: data.phone, need: NEED, services: ["Content Production"], budget: null, message, source_path: "/free-listing-reel" },
+    ipHash,
+    attribution
+  );
+  notify(id ? `${env.siteUrl}/admin/leads?focus=${id}` : data.email ? `mailto:${data.email}` : `${env.siteUrl}/admin/leads`);
+  return { ok: true, data: { name: first, delivered: saved || features.email } };
 }

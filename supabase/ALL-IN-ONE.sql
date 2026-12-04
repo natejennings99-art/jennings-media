@@ -3,7 +3,7 @@
 -- Paste this whole file into Supabase → SQL Editor → Run. Safe to run again:
 -- tables, indexes, sequences, triggers and policies are created only if missing
 -- (policies and triggers are dropped and re-created so they match this file).
--- Built from the 7 files in supabase/migrations, in this order:
+-- Built from the 8 files in supabase/migrations, in this order:
 --   1. 20260929000100_core_schema.sql
 --   2. 20260929000200_functions.sql
 --   3. 20260929000300_security.sql
@@ -11,6 +11,7 @@
 --   5. 20260929000500_agency.sql
 --   6. 20261104000100_creator_applicants.sql
 --   7. 20261114000100_creator_areas.sql
+--   8. 20261203000100_lead_attribution.sql
 -- If you change a migration, rebuild this file instead of editing it by hand.
 -- =============================================================================
 
@@ -1607,3 +1608,18 @@ revoke all on public.creator_applicants from anon;
 -- the notes instead.
 
 alter table public.creator_applicants add column if not exists areas text;
+
+-- ---------------------------------------------------------------------------
+-- 20261203000100_lead_attribution.sql
+-- ---------------------------------------------------------------------------
+
+-- Where each lead came from: UTM tags, the outside site that linked to us and the first
+-- page they landed on, as sent by the hidden attr_* fields on every public form.
+-- Shape: { "utm_source": "instagram", "utm_medium": "social", "utm_campaign": "bio",
+--          "referrer": "l.instagram.com", "landing_page": "/links" }  (all keys optional)
+-- Until this file is applied the site still saves every lead: the same facts are written
+-- under the lead's message instead, and Admin → Contact leads reads them from there.
+alter table public.contact_leads
+  add column if not exists attribution jsonb;
+alter table public.creator_applicants
+  add column if not exists attribution jsonb;

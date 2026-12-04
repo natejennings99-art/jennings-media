@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Geist_Mono } from "next/font/google";
 import { ToastProvider } from "@/components/ui/toast";
 import { Analytics } from "@/components/analytics/analytics";
+import { AttributionCapture } from "@/components/analytics/attribution";
 import { getSettings } from "@/lib/data/public";
 import { env } from "@/lib/env";
 import { BRAND } from "@/lib/brand";
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${geistMono.variable} antialiased`}>
       <body className="grain min-h-dvh overflow-x-clip">
         <ToastProvider>{children}</ToastProvider>
+        <AttributionCapture />
         <Analytics
           gaId={env.gaId || settings.analytics.ga4_id}
           adsId={env.googleAdsId || settings.analytics.google_ads_id}

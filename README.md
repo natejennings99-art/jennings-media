@@ -191,7 +191,8 @@ Secrets never reach the browser: only `NEXT_PUBLIC_*` values are bundled, and al
    5. `supabase/migrations/20260929000500_agency.sql`
    6. `supabase/migrations/20261104000100_creator_applicants.sql` (the `/join` applicants table — needed by Admin → Creators and `/api/stats`)
    7. `supabase/migrations/20261114000100_creator_areas.sql` (adds "areas covered" to `/join` applicants; until it is applied the answer is written into the applicant's notes)
-   8. `supabase/seed.sql` (catalog, packages, add-ons, settings, example service areas, real work, **sample** case studies/clients)
+   8. `supabase/migrations/20261203000100_lead_attribution.sql` (adds "where this lead came from" to leads and applicants; until it is applied the same facts are written under the lead's message)
+   9. `supabase/seed.sql` (catalog, packages, add-ons, settings, example service areas, real work, **sample** case studies/clients)
 3. **Auth → URL Configuration:** set Site URL to your domain and add `http://localhost:3000/**` and `https://YOUR-DOMAIN/**` to Redirect URLs.
 4. **Auth → Email templates** (recommended for cross-device magic links): change the Magic Link / Confirm signup link to
    `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/dashboard`

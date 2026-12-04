@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --tsconfig tsconfig.json --test tests/*.test.ts",
+    "report:leads": "tsx --tsconfig tsconfig.json scripts/weekly-lead-report.ts",
     "db:verify": "node scripts/db/verify.mjs",
     "db:seed:generate": "tsx --tsconfig tsconfig.json scripts/db/generate-seed.ts"
   },

@@ -7,7 +7,7 @@ out=["""-- =====================================================================
 -- Paste this whole file into Supabase → SQL Editor → Run. Safe to run again:
 -- tables, indexes, sequences, triggers and policies are created only if missing
 -- (policies and triggers are dropped and re-created so they match this file).
--- Built from the 7 files in supabase/migrations, in this order:
+-- Built from the """+str(len(files))+""" files in supabase/migrations, in this order:
 """]+[f"--   {i+1}. {os.path.basename(f)}\n" for i,f in enumerate(files)]+["-- If you change a migration, rebuild this file instead of editing it by hand.\n-- =============================================================================\n\n"]
 for f in files:
     s=open(f).read()

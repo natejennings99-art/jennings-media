@@ -65,3 +65,79 @@ test("52-53: rewritten Google titles and descriptions fit, and say how to reach 
   assert.ok(("About Nate Jennings: Tampa Photo & Video" + SUFFIX).length <= 60);
   assert.ok(("Tampa Event Photographer & Videographer" + SUFFIX).length <= 60);
 });
+
+/* ------------------------------------------------------------------ task 65 */
+
+test("65: first touch keeps UTM tags, the outside site and the landing page, and nothing else", async () => {
+  const { firstTouch, parseAttribution, leadSource, attrField } = await import("@/lib/leads/attribution");
+  const a = firstTouch({ search: "?utm_source=instagram&utm_medium=social&utm_campaign=bio&fbclid=abc", pathname: "/links", host: "jennings-media.com" }, "https://l.instagram.com/?u=https%3A%2F%2Fjennings-media.com%2Flinks&e=secret");
+  assert.deepEqual(a, { utm_source: "instagram", utm_medium: "social", utm_campaign: "bio", referrer: "l.instagram.com", landing_page: "/links" });
+  assert.equal(leadSource(a), "instagram (social)");
+  // Our own pages are not a referrer; no tags and no referrer reads as direct.
+  const direct = firstTouch({ search: "", pathname: "/", host: "jennings-media.com" }, "https://www.jennings-media.com/work");
+  assert.deepEqual(direct, { landing_page: "/" });
+  assert.equal(leadSource(direct), "Direct or unknown");
+  assert.equal(leadSource({ referrer: "www.google.com/search" }), "Google");
+  assert.equal(leadSource({ referrer: "somesite.example/page" }), "somesite.example");
+  // Hidden form fields round-trip, junk is dropped, long values are capped.
+  const parsed = parseAttribution({ [attrField("utm_source")]: " google ", [attrField("landing_page")]: "https://evil.example/x", [attrField("referrer")]: "javascript:alert(1)", [attrField("utm_campaign")]: "x".repeat(500), name: "Ada" });
+  assert.equal(parsed.utm_source, "google");
+  assert.equal(parsed.landing_page, undefined);
+  assert.equal(parsed.referrer, undefined);
+  assert.equal(parsed.utm_campaign?.length, 120);
+  assert.deepEqual(parseAttribution({ name: "Ada" }), {});
+});
+
+test("65: without the attribution column the same facts ride under the message and read back", async () => {
+  const { withAttributionFooter, splitAttributionFooter, attributionOf } = await import("@/lib/leads/attribution");
+  const a = { utm_source: "google", utm_medium: "cpc", referrer: "google.com", landing_page: "/events/brandon" };
+  const stored = withAttributionFooter("Call request\nPhone: 813", a);
+  const back = splitAttributionFooter(stored);
+  assert.equal(back.message, "Call request\nPhone: 813");
+  assert.deepEqual(back.attribution, a);
+  assert.deepEqual(attributionOf({ message: stored }), a);
+  assert.deepEqual(attributionOf({ attribution: { utm_source: "yelp" }, message: stored }), { utm_source: "yelp" });
+  assert.equal(withAttributionFooter("Hi", {}), "Hi");
+});
+
+test("65: every lead form carries the hidden fields, the saver stores them and admin shows them", () => {
+  for (const f of ["agency/call-form", "agency/content-package-form", "agency/inquiry-form", "agency/join-form", "agency/listing-reel-form", "agency/test-reel-form", "booking/shoot-request-form"]) {
+    assert.match(src(`src/components/${f}.tsx`), /<AttributionFields \/>/, f);
+  }
+  assert.match(src("src/app/layout.tsx"), /<AttributionCapture \/>/);
+  assert.match(src("src/lib/leads/deliver.ts"), /withAttributionFooter\(record\.message, attribution\)/);
+  assert.match(src("src/components/admin/leads-board.tsx"), /Where this lead came from/);
+  const migration = src("supabase/migrations/20261203000100_lead_attribution.sql");
+  assert.match(migration, /alter table public\.contact_leads\s+add column if not exists attribution jsonb/);
+  assert.ok(src("supabase/ALL-IN-ONE.sql").includes("20261203000100_lead_attribution.sql"), "ALL-IN-ONE.sql was rebuilt");
+});
+
+/* ------------------------------------------------------------------ task 88 */
+
+test("88: the weekly report is plain text tables by source and by form", async () => {
+  const { buildReport, leadsFromLog, leadFromRow, textTable, NO_DATABASE_MESSAGE } = await import("@/lib/leads/report");
+  const now = "2026-12-03T12:00:00.000Z";
+  const log = [
+    `x [lead] ${JSON.stringify({ at: "2026-12-02T10:00:00.000Z", source: "/free-listing-reel", attribution: { utm_source: "instagram", utm_medium: "social" } })}`,
+    `x [lead] ${JSON.stringify({ at: "2026-12-01T10:00:00.000Z", source: "/book-a-call" })}`,
+    `x [lead] ${JSON.stringify({ at: "2026-10-01T10:00:00.000Z", source: "/contact" })}`,
+    "x [lead] {broken",
+    "unrelated line",
+  ].join("\n");
+  const leads = [...leadsFromLog(log), leadFromRow({ created_at: "2026-12-02T09:00:00.000Z", source_path: "/book-a-call", message: "Hi\n\nWhere this lead came from\nCame from site: google.com" })];
+  assert.equal(leads.length, 4);
+  const report = buildReport(leads, { sinceIso: "2026-11-26T12:00:00.000Z", untilIso: now, days: 7, dataNote: "test" });
+  assert.match(report, /Total leads: 3/);
+  assert.match(report, /instagram \(social\)\s+1/);
+  assert.match(report, /Google\s+1/);
+  assert.match(report, /Direct or unknown\s+1/);
+  assert.match(report, /\/book-a-call\s+2/);
+  assert.doesNotMatch(report, /\/contact/);
+  assert.doesNotMatch(report, /[█▇▆▅▄▃▂▁│┃■#*]/, "no bars or chart characters");
+  assert.match(textTable("T", "Source", []), /\(none\)\s+0/);
+  assert.match(NO_DATABASE_MESSAGE, /database is not connected/);
+  const script = src("scripts/weekly-lead-report.ts");
+  assert.match(script, /console\.log\(NO_DATABASE_MESSAGE\)/);
+  assert.doesNotMatch(script, /process\.exit\([1-9]/, "never exits with an error code");
+  assert.match(src("package.json"), /"report:leads"/);
+});

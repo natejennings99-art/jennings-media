@@ -3,6 +3,7 @@ import { adminCreatorApplicant } from "@/lib/email/templates";
 import { env, features } from "@/lib/env";
 import { DISCIPLINE_LABELS, creatorSchema, fieldErrorsOf, looksLikeBot } from "./schemas";
 import { RATE_LIMIT_MESSAGE, leadIp, notifyAfterResponse, overLimit, saveRow } from "./deliver";
+import { attributionLines, hasAttribution, parseAttribution } from "./attribution";
 import type { ActionResult } from "@/lib/types";
 
 /** Fallback for a database without the `areas` column: keep the answer at the top of the notes. */
@@ -39,12 +40,20 @@ export async function submitCreatorApplication(raw: Record<string, unknown>): Pr
     source_path: "/join",
     ip_hash: ipHash,
   };
-  let { id, saved } = await saveRow("creator_applicants", { ...row, areas: d.areas }, "/join");
+  const attribution = parseAttribution(raw);
+  const cameFrom = attributionLines(attribution).join("\n");
+  let { id, saved } = await saveRow("creator_applicants", { ...row, areas: d.areas, ...(hasAttribution(attribution) ? { attribution } : {}) }, "/join");
+  // The `attribution` column comes from migration 20261203000100. Without it the insert
+  // above fails, so save again with where they came from written under the notes.
+  const notesWithSource = [d.notes, cameFrom].filter(Boolean).join("\n\n") || null;
+  if (!saved && features.supabaseAdmin && hasAttribution(attribution)) {
+    ({ id, saved } = await saveRow("creator_applicants", { ...row, areas: d.areas, notes: notesWithSource }, "/join"));
+  }
   // The `areas` column comes from a later migration (20261114000100). If the database doesn't
   // have it yet the insert above fails, so save again with the areas written into the notes:
   // the application still lands in Admin → Creators instead of only in the server log.
   if (!saved && features.supabaseAdmin) {
-    ({ id, saved } = await saveRow("creator_applicants", { ...row, notes: withAreasInNotes(d.areas, d.notes) }, "/join"));
+    ({ id, saved } = await saveRow("creator_applicants", { ...row, notes: withAreasInNotes(d.areas, notesWithSource) }, "/join"));
   }
 
   notifyAfterResponse(
@@ -60,7 +69,7 @@ export async function submitCreatorApplication(raw: Record<string, unknown>): Pr
         areas: d.areas,
         dayRate: `$${d.day_rate.toLocaleString("en-US")}/day`,
         availability,
-        notes: d.notes,
+        notes: notesWithSource,
         adminUrl: id ? `${env.siteUrl}/admin/creators?focus=${id}` : `mailto:${d.email}`,
       }),
     { replyTo: d.email }

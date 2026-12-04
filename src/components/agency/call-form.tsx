@@ -1,5 +1,6 @@
 "use client";
 
+import { AttributionFields } from "@/components/analytics/attribution";
 import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -78,6 +79,7 @@ export function CallForm({ page = CALL.path, businessPlaceholder = "Restaurant, 
   return (
     <form action={action} className="space-y-10" noValidate>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <AttributionFields />
       <input type="hidden" name="page" value={page} />
       <div aria-hidden className="absolute -left-[9999px]">
         <label>

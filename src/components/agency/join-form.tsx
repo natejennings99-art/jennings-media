@@ -1,5 +1,6 @@
 "use client";
 
+import { AttributionFields } from "@/components/analytics/attribution";
 import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -84,6 +85,7 @@ export function JoinForm() {
   return (
     <form action={action} className="space-y-12" noValidate>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <AttributionFields />
       <div aria-hidden className="absolute -left-[9999px]">
         <label>
           Leave empty <input name="website" tabIndex={-1} autoComplete="off" />

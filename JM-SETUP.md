@@ -62,9 +62,9 @@ case you're in first:
 
 3. Apply the database. In the left sidebar click **SQL Editor** → **New
    query**. **Easiest (Nov 16):** open `supabase/ALL-IN-ONE.sql`, copy all of
-   it, paste it once, and click **Run**. It is the 7 files below joined in
+   it, paste it once, and click **Run**. It is the migration files below joined in
    order and is safe to run twice. (Tested Nov 16 on a real Postgres engine:
-   it runs clean, runs clean again, and builds exactly what the 7 files build.
+   it runs clean, runs clean again, and builds exactly what the separate files build.
    Re-check any time with `node scripts/db/verify-all-in-one.mjs`.)
 
    Or file by file: for **each file below, in this order**: open it on GitHub
@@ -79,7 +79,9 @@ case you're in first:
    5. `migrations/20260929000500_agency.sql`
    6. `migrations/20261104000100_creator_applicants.sql`
    7. `migrations/20261114000100_creator_areas.sql`
-   8. `seed.sql`
+   8. `migrations/20261203000100_lead_attribution.sql` (where each lead came from; already
+      inside `ALL-IN-ONE.sql`, which is safe to run again on an existing database)
+   9. `seed.sql`
 4. **Authentication** → **URL Configuration**: set **Site URL** to
    `https://jennings-media.com`. Under **Redirect URLs** add
    `https://jennings-media.com/**` and `http://localhost:3000/**`.

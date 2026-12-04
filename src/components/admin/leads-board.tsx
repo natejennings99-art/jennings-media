@@ -13,6 +13,7 @@ import { cn, formatDateTime } from "@/lib/utils";
 import { updateLead } from "@/app/admin/actions";
 import type { ContactLead } from "@/lib/types";
 import { BRAND } from "@/lib/brand";
+import { ATTRIBUTION_KEYS, attributionLabel, attributionOf, leadSource, splitAttributionFooter } from "@/lib/leads/attribution";
 
 export function LeadsBoard({ leads, focus, timezone }: { leads: ContactLead[]; focus: string | null; timezone: string }) {
   const [active, setActive] = useState<string | null>(focus ?? leads[0]?.id ?? null);
@@ -53,6 +54,7 @@ export function LeadsBoard({ leads, focus, timezone }: { leads: ContactLead[]; f
               <p className="mt-1 text-[11px] text-mist-600">
                 {l.reason.replace("_", " ")}
                 {l.budget ? ` · ${l.budget}` : ""} · {formatDateTime(l.created_at, timezone)}
+                {` · via ${leadSource(attributionOf(l))}`}
               </p>
             </button>
           ))}
@@ -93,7 +95,8 @@ export function LeadsBoard({ leads, focus, timezone }: { leads: ContactLead[]; f
               )}
             </dl>
           )}
-          <p className="mt-6 whitespace-pre-wrap rounded-xl bg-white/[0.03] p-4 text-[15px] leading-relaxed">{lead.message}</p>
+          <p className="mt-6 whitespace-pre-wrap rounded-xl bg-white/[0.03] p-4 text-[15px] leading-relaxed">{splitAttributionFooter(lead.message).message}</p>
+          <LeadCameFrom lead={lead} />
           <div className="mt-6 grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
             <Select value={status} onChange={(e) => setStatus(e.target.value as ContactLead["status"])} className="h-10 text-sm">
               {Object.entries(LEAD_STATUS_META).map(([k, v]) => (
@@ -118,6 +121,32 @@ export function LeadsBoard({ leads, focus, timezone }: { leads: ContactLead[]; f
           </Button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Where the lead came from, as a plain two-column table: source, form, first page, referrer, UTM tags. */
+function LeadCameFrom({ lead }: { lead: ContactLead }) {
+  const a = attributionOf(lead);
+  const rows: [string, string][] = [
+    ["Source", leadSource(a)],
+    ["Form", lead.source_path ?? "Not recorded"],
+    ...ATTRIBUTION_KEYS.filter((k) => a[k]).map((k): [string, string] => [k === "utm_source" ? "UTM source" : attributionLabel(k), a[k] as string]),
+  ];
+  return (
+    <div className="mt-6 rounded-xl bg-white/[0.03] p-4" data-lead-came-from>
+      <p className="text-[11px] tracking-wide text-mist-500 uppercase">Where this lead came from</p>
+      <table className="mt-2 w-full text-left text-sm">
+        <tbody>
+          {rows.map(([k, v]) => (
+            <tr key={k} className="border-t border-white/[0.05] first:border-0">
+              <th scope="row" className="w-40 py-1.5 pr-4 align-top font-normal text-mist-400">{k}</th>
+              <td className="py-1.5 break-all">{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {rows.length === 2 && <p className="mt-2 text-[12px] text-mist-500">No UTM tags or outside site were recorded: they typed the address, tapped a link in a text or email, or the browser hid it.</p>}
     </div>
   );
 }

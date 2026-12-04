@@ -4,6 +4,7 @@ import { features } from "@/lib/env";
 import { CALL } from "@/lib/content/call";
 import { callSchema, fieldErrorsOf, looksLikeBot } from "./schemas";
 import { RATE_LIMIT_MESSAGE, adminLeadUrl, leadIp, notifyAfterResponse, overLimit, saveContactLead } from "./deliver";
+import { attributionLines, parseAttribution } from "./attribution";
 import type { ActionResult } from "@/lib/types";
 
 export type CallBookingResult = ActionResult<{ name: string; delivered?: boolean }>;
@@ -25,6 +26,7 @@ export async function submitCallBooking(raw: Record<string, unknown>): Promise<C
   const { ip, ipHash } = await leadIp();
   if (await overLimit("book-a-call", ip, ipHash, "contact_leads")) return { ok: false, error: RATE_LIMIT_MESSAGE };
 
+  const attribution = parseAttribution(raw);
   const message = [
     `${CALL.name} — call request`,
     d.business ? `Business: ${d.business}` : null,
@@ -37,7 +39,8 @@ export async function submitCallBooking(raw: Record<string, unknown>): Promise<C
     .join("\n");
   const { id, saved } = await saveContactLead(
     { name: d.name, company: d.business, email: d.email ?? "", phone: d.phone, need: CALL.name, services: d.topic ? [d.topic] : [], budget: null, message, source_path: d.page },
-    ipHash
+    ipHash,
+    attribution
   );
 
   notifyAfterResponse(
@@ -50,7 +53,7 @@ export async function submitCallBooking(raw: Record<string, unknown>): Promise<C
         bestTime: d.best_time,
         email: d.email,
         topic: d.topic,
-        note: d.note,
+        note: [d.note, ...attributionLines(attribution)].filter(Boolean).join("\n") || null,
         source: d.page,
         adminUrl: adminLeadUrl(id, `tel:${d.phone.replace(/[^\d+]/g, "")}`),
       }),
