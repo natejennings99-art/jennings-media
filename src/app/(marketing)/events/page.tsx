@@ -14,8 +14,11 @@ import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Event Photography & Video in Tampa, FL",
-  description: "Corporate and event photography and 4K video across Tampa Bay \u2014 Westchase, Oldsmar, Safety Harbor, Clearwater and St. Pete \u2014 with same-week recaps.",
+  // Dec 2026: 106 Google views and 0 clicks on the old title. The new one leads with the
+  // words people type ("event photographer") and the description says what, where, how fast
+  // and how to reach us.
+  title: "Tampa Event Photographer & Videographer",
+  description: `Tampa Bay event photography and 4K video for company nights, team outings and community events. Recap video the same week. Call or text ${BRAND.phone}.`,
   alternates: { canonical: "/events" },
   openGraph: { images: [{ url: "/media/photos/suite-sunset.jpg" }] },
 };

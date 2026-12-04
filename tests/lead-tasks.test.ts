@@ -41,3 +41,27 @@ test("51: every form outside the admin shows the backup phone and email", () => 
   const handoff = src("src/components/agency/lead-handoff.tsx");
   assert.ok(handoff.includes("{BRAND.phone}") && handoff.includes("{BRAND.email}"));
 });
+
+/* ------------------------------------------------------------- tasks 52, 53 */
+
+test("52-53: rewritten Google titles and descriptions fit, and say how to reach us", async () => {
+  const { LOCATIONS } = await import("@/lib/content/seo");
+  const SUFFIX = ` | ${BRAND.name}`;
+  const priceLine = "Photos from $175 · packages from $250";
+  for (const slug of ["tampa", "st-petersburg"]) {
+    const l = LOCATIONS.find((x) => x.slug === slug)!;
+    assert.ok((l.seoTitle + SUFFIX).length <= 60, `${slug} title is ${(l.seoTitle + SUFFIX).length}`);
+    const d = l.description.replace("{price}", priceLine);
+    assert.ok(d.length >= 110 && d.length <= 160, `${slug} description is ${d.length}`);
+    assert.match(l.description, /call or text/i, slug);
+    assert.match(l.description, /next morning/i, slug);
+  }
+  assert.equal(new Set(LOCATIONS.map((l) => l.seoTitle)).size, LOCATIONS.length, "city titles are unique");
+  const events = src("src/app/(marketing)/events/page.tsx");
+  assert.match(events, /title: "Tampa Event Photographer & Videographer"/);
+  assert.match(events, /Call or text \$\{BRAND\.phone\}/);
+  const about = src("src/app/(marketing)/about/page.tsx");
+  assert.match(about, /title: "About Nate Jennings: Tampa Photo & Video"/);
+  assert.ok(("About Nate Jennings: Tampa Photo & Video" + SUFFIX).length <= 60);
+  assert.ok(("Tampa Event Photographer & Videographer" + SUFFIX).length <= 60);
+});

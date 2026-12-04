@@ -9,13 +9,15 @@ import { Results } from "@/components/agency/results";
 import { FinalCta } from "@/components/agency/final-cta";
 import { Parallax } from "@/components/experience/parallax";
 import { SplitReveal } from "@/components/experience/split-reveal";
+import { TransitionLink } from "@/components/experience/transition";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "About — Tampa Marketing Agency",
-  description: `Founded in 2024 behind the camera, ${BRAND.name} is a Tampa marketing agency for realtors, brokerages and entrepreneurs: content, ads, AI and lead generation.`,
+  // Dec 2026: 60 Google views, and "nate jennings tampa" is a top query, so the title names him.
+  title: "About Nate Jennings: Tampa Photo & Video",
+  description: `${BRAND.name} is the Tampa photo and video studio founded by Nate Jennings in 2024: real estate media, events and content for local businesses. Call or text ${BRAND.phone}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -54,6 +56,40 @@ export default async function AboutPage() {
         <SplitReveal as="p" className="text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.035em] text-bone-50 lg:col-span-9">
           Today we&rsquo;re one team for the content, the campaigns and the systems behind them — in D.C. and Tampa — measured by the clients we win you.
         </SplitReveal>
+      </section>
+
+      <section className="gutter grid gap-12 pb-24 sm:pb-36 lg:grid-cols-12" aria-labelledby="founder-title">
+        <h2 id="founder-title" className="lg:col-span-3">
+          <SectionLabel>Who runs it</SectionLabel>
+        </h2>
+        <div className="max-w-2xl space-y-5 text-[17px] leading-relaxed text-mist-300 lg:col-span-9">
+          <p>
+            <strong className="text-bone-50">Nate Jennings</strong> founded {BRAND.name} in {BRAND.foundedYear} and still plans and shoots the work. When you call or text{" "}
+            <a href={BRAND.phoneHref} className="whitespace-nowrap text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              {BRAND.phone}
+            </a>
+            , you reach him.
+          </p>
+          <p>
+            Start with{" "}
+            <TransitionLink href="/work" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              the work
+            </TransitionLink>
+            , see{" "}
+            <TransitionLink href="/real-estate" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              real estate media
+            </TransitionLink>{" "}
+            and{" "}
+            <TransitionLink href="/events" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              event coverage
+            </TransitionLink>
+            , or{" "}
+            <TransitionLink href={BRAND.callHref} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              book a free 15-minute call
+            </TransitionLink>
+            .
+          </p>
+        </div>
       </section>
 
       <Differentiators />
