@@ -10,7 +10,7 @@ export const BRAND = {
   tagline: "Creative. Media. Growth.",
   description:
     "Real estate photography, listing video and drone for agents in Tampa, St. Pete and Clearwater, plus ads, social content and lead generation for local businesses. Also serving Washington, DC.",
-  location: "Tampa, FL & Washington, DC",
+  location: "Tampa Bay, FL & Washington, DC",
   locationNote: "Serving Tampa Bay, the DMV and brands everywhere",
   /** Same number and hours as the Google Business Profile and Yelp page. */
   phone: "(571) 317-3211",

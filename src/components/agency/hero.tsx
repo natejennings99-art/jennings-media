@@ -100,7 +100,7 @@ export function Hero({ videoUrl, trustLine, clients, priceLine }: { videoUrl: st
             <span className="text-accent-300" aria-hidden>●</span> Tampa, St. Pete &amp; Clearwater real estate photography &amp; video
           </h1>
           <p className="label hidden animate-fade-in text-mist-400 [animation-delay:300ms] sm:block">
-            {BRAND.location} — Worldwide
+            {BRAND.location}
           </p>
         </div>
 

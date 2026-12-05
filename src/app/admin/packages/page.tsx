@@ -21,7 +21,7 @@ export default async function AdminPackagesPage() {
     { name: "features", label: "Feature bullets (one per line)", type: "list" },
     { name: "base_price_cents", label: "Base price ($)", type: "money" },
     { name: "price_tiers", label: "Price by home size", type: "tiers" },
-    { name: "badge", label: "Badge", type: "text", placeholder: "Most popular" },
+    { name: "badge", label: "Badge", type: "text", placeholder: "Recommended" },
     { name: "turnaround_text", label: "Turnaround text", type: "text" },
     { name: "image_url", label: "Image", type: "image" },
     { name: "is_featured", label: "Highlight on pricing", type: "boolean" },

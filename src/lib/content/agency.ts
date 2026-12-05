@@ -127,7 +127,8 @@ export const INDUSTRIES = [
   { name: "E-Commerce", image: "/media/stock/e-commerce.jpg", video: "/media/stock/e-commerce.mp4", href: "/industries/e-commerce", match: ["e-commerce", "ecommerce", "online store"] },
 ] as const;
 
-export const BUDGETS = ["Under $2,500", "$2,500–$5,000", "$5,000–$10,000", "$10,000–$25,000", "$25,000+", "Not sure yet"] as const;
+/** Starts low enough for a one-off photo shoot (from $175) as well as monthly retainers. */
+export const BUDGETS = ["Under $500", "$500–$2,500", "$2,500–$5,000", "$5,000–$10,000", "$10,000–$25,000", "$25,000+", "Not sure yet"] as const;
 
 export const INQUIRY_SERVICES = AGENCY_SERVICES.map((s) => s.title);
 

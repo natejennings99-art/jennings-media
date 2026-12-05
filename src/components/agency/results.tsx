@@ -9,13 +9,13 @@ export function Results({ stats }: { stats: MarketingStat[] }) {
     <section className="gutter py-24 sm:py-36" aria-labelledby="results-title">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionLabel index="03" className="mb-8">Results</SectionLabel>
+          <SectionLabel index="03" className="mb-8">The studio</SectionLabel>
           <SplitReveal as="h2" id="results-title" className="font-display text-section text-bone-50">
-            Creative that <span className="text-accent-300">performs.</span>
+            By the <span className="text-accent-300">numbers.</span>
           </SplitReveal>
         </div>
         <p className="max-w-md self-end text-[16px] leading-relaxed text-mist-400 lg:col-span-4 lg:col-start-9">
-          Every brief starts with a number. We make the work beautiful — and we make it accountable.
+          A few plain facts about our own studio: the shoots we have done and the feed we run.
         </p>
       </div>
       <dl className="mt-16 grid grid-cols-1 border-t border-white/10 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4">
