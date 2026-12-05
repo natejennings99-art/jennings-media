@@ -18,9 +18,9 @@ const KEYS = ["name", "business", "phone", "email", "best_time", "topic", "note"
  * "Book a call": name, phone and a good time; everything else is optional.
  * `page` is the path the form sits on, so the lead is saved with where it came from.
  */
-export function CallForm({ page = CALL.path, businessPlaceholder = "Restaurant, gym, salon, shop…" }: { page?: string; businessPlaceholder?: string }) {
+export function CallForm({ page = CALL.path, businessPlaceholder = "Restaurant, gym, salon, shop…", note }: { page?: string; businessPlaceholder?: string; note?: string }) {
   const [startedAt] = useState(() => Date.now());
-  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [draft, setDraft] = useState<Record<string, string>>(() => (note ? { note } : ({} as Record<string, string>)));
   const [state, action, pending] = useActionState<ActionResult<{ name: string; delivered?: boolean }> | null, FormData>(async (prev, form) => {
     setDraft(Object.fromEntries(KEYS.map((k) => [k, String(form.get(k) ?? "").slice(0, 1000)])));
     const res = await submitCall(prev, form);

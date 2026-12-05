@@ -6,6 +6,7 @@ import { SectionLabel } from "@/components/agency/section-label";
 import { CallForm } from "@/components/agency/call-form";
 import { TransitionLink } from "@/components/experience/transition";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
+import { findPlan } from "@/lib/content/plans";
 
 export const metadata: Metadata = {
   title: "Book a Free 15-Minute Call",
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
   alternates: { canonical: CALL.path },
 };
 
-export default function BookACallPage() {
+export default async function BookACallPage({ searchParams }: PageProps<"/book-a-call">) {
+  const { plan: slug } = await searchParams;
+  const plan = findPlan(typeof slug === "string" ? slug : undefined);
+  const note = plan ? `Interested in the ${plan.name} plan.` : undefined;
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Book a call", path: CALL.path }])} />
@@ -42,7 +46,7 @@ export default function BookACallPage() {
           <h2 id="book-title" className="mb-10 font-display text-[clamp(2rem,4vw,3.5rem)] text-bone-50">
             Three things. Nate calls you.
           </h2>
-          <CallForm />
+          <CallForm note={note} />
         </div>
         <aside className="space-y-10 lg:col-span-4 lg:col-start-9 lg:pt-36">
           <div>

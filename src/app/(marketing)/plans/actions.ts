@@ -12,7 +12,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 export async function checkoutPlan(form: FormData) {
   const plan = findPlan(String(form.get("plan") ?? ""));
   if (!plan) redirect("/plans?status=error");
-  if (!features.stripe) redirect("/plans?status=unavailable");
+  // Without Stripe, send the buyer to a call with the plan already named rather than a dead end.
+  if (!features.stripe) redirect(`/book-a-call?plan=${plan.slug}#book`);
   if (!rateLimit(`plans:${await clientIp()}`, 12, 60 * 60 * 1000)) redirect("/plans?status=error");
 
   const recurring = plan.interval === "month";
