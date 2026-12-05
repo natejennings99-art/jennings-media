@@ -107,7 +107,7 @@ export function notifyAfterResponse(
   opts: { replyTo?: string | null; also?: { to: string; template: string; build: (brand: Brand, settings: Awaited<ReturnType<typeof getSettings>>) => EmailContent; replyTo?: string | null } } = {}
 ) {
   if (!features.email && process.env.NODE_ENV === "production") {
-    console.error(`[email] RESEND_API_KEY is not set — "${template}" alert NOT emailed. The lead is in the database/log only.`);
+    console.error(`[email] No email transport (RESEND_API_KEY or SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS) — "${template}" alert NOT emailed. The lead is in the database/log only.`);
   }
   after(async () => {
     try {

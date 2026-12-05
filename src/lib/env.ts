@@ -37,6 +37,22 @@ export const serverEnv = {
   get emailFrom() {
     return process.env.EMAIL_FROM || `${BRAND.name} <onboarding@resend.dev>`;
   },
+  /**
+   * SMTP fallback (e.g. Gmail with an app password), used only when RESEND_API_KEY is absent.
+   * Null unless SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS are all set. Port 465 = TLS,
+   * 587 = STARTTLS. SMTP_FROM is optional; it defaults to the brand name at SMTP_USER.
+   */
+  get smtp() {
+    const host = (process.env.SMTP_HOST || "").trim();
+    const port = Number((process.env.SMTP_PORT || "").trim());
+    const user = (process.env.SMTP_USER || "").trim();
+    let pass = process.env.SMTP_PASS || "";
+    // Google shows app passwords as "abcd efgh ijkl mnop"; the spaces are display-only.
+    if (/(^|\.)(gmail|googlemail|google)\.com$/i.test(host)) pass = pass.replace(/\s+/g, "");
+    if (!host || !Number.isInteger(port) || port <= 0 || !user || !pass) return null;
+    const from = (process.env.SMTP_FROM || "").trim() || { name: BRAND.name, address: user };
+    return { host, port, user, pass, from };
+  },
   get adminNotificationEmails() {
     return (process.env.ADMIN_NOTIFICATION_EMAILS || "")
       .split(",")
@@ -78,7 +94,8 @@ export const features = {
   get stripe() {
     return Boolean(serverEnv.stripeSecretKey);
   },
+  /** True when either transport is configured: Resend (preferred) or SMTP. */
   get email() {
-    return Boolean(serverEnv.resendApiKey);
+    return Boolean(serverEnv.resendApiKey || serverEnv.smtp);
   },
 };
