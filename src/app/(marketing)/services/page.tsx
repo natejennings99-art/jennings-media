@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
-import { AGENCY_SERVICES } from "@/lib/content/agency";
+import { AGENCY_SERVICES, ARTICLES } from "@/lib/content/agency";
 import { PageIntro } from "@/components/agency/page-intro";
 import { SectionLabel } from "@/components/agency/section-label";
 import { ProcessTimeline } from "@/components/agency/process-timeline";
@@ -13,6 +13,22 @@ import { JsonLd, agencyServicesSchema, breadcrumbSchema } from "@/components/seo
 import { IMAGES } from "@/lib/content/images";
 import { cn } from "@/lib/utils";
 import { TransitionLink } from "@/components/experience/transition";
+
+/**
+ * One field note per service, linked under its "Explore" link. Search Console listed the
+ * ads article as discovered but not indexed; it had no link from a strong page except
+ * /site-map. Each article is a real one in ARTICLES (missing slugs are skipped).
+ */
+const READING_SLUGS: Record<string, string> = {
+  "paid-media": "tampa-small-business-ads",
+  "ai-automation": "ai-lead-follow-up-tampa",
+  "social-media": "the-first-three-seconds",
+};
+const READING = Object.fromEntries(
+  Object.entries(READING_SLUGS)
+    .map(([svc, slug]) => [svc, ARTICLES.find((a) => a.slug === slug)] as const)
+    .filter(([, a]) => a),
+) as Record<string, (typeof ARTICLES)[number] | undefined>;
 
 export const metadata: Metadata = {
   title: { absolute: "Photo, Video & Ads in Tampa, St. Pete & Clearwater" },
@@ -61,6 +77,14 @@ export default function ServicesPage() {
                   Explore {s.title}
                   <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
                 </TransitionLink>
+                {READING[s.slug] && (
+                  <p className="mt-4 text-[15px] text-mist-400">
+                    Read:{" "}
+                    <TransitionLink href={`/insights/${READING[s.slug]!.slug}`} className="text-mist-200 underline underline-offset-4 hover:text-bone-50">
+                      {READING[s.slug]!.title}
+                    </TransitionLink>
+                  </p>
+                )}
               </div>
             </div>
             <div className={cn("space-y-10 lg:col-span-6 lg:col-start-7", i % 2 === 1 && "lg:order-first lg:col-start-1")}>

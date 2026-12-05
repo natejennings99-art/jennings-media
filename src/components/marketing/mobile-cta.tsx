@@ -23,14 +23,33 @@ export function MobileCta() {
   const realEstate = REAL_ESTATE_PATH.test(path ?? "");
   const [visible, setVisible] = useState(false);
   useEffect(() => {
+    // A page can mark its own hero buttons with data-hero-cta. While they are on screen the bar
+    // stays down: on /real-estate at 375px it sat on top of "Tampa Bay agents: first reel free"
+    // and repeated the "Book a shoot" button right above it.
+    let heroOnScreen = false;
     const onScroll = () => {
       const nearEnd = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - window.innerHeight * 1.2;
-      setVisible((realEstate || window.scrollY > window.innerHeight * 0.8) && !nearEnd);
+      setVisible((realEstate || window.scrollY > window.innerHeight * 0.8) && !nearEnd && !heroOnScreen);
     };
+    const hero = document.querySelector("[data-hero-cta]");
+    const io =
+      hero && "IntersectionObserver" in window
+        ? new IntersectionObserver(([e]) => {
+            heroOnScreen = e.isIntersecting;
+            onScroll();
+          })
+        : null;
+    if (hero && io) {
+      heroOnScreen = hero.getBoundingClientRect().top < window.innerHeight && hero.getBoundingClientRect().bottom > 0;
+      io.observe(hero);
+    }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [realEstate]);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io?.disconnect();
+    };
+  }, [realEstate, path]);
   const pill = "flex h-14 min-w-0 flex-1 items-center justify-between rounded-full bg-accent-300 pr-2 pl-6 text-[14px] font-semibold tracking-wide text-ink-950 uppercase shadow-[0_20px_50px_-15px_rgb(0_0_0/0.8)]";
   const arrow = (
     <span className="grid size-10 place-items-center rounded-full bg-ink-950 text-bone-50">

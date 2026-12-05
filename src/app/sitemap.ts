@@ -20,24 +20,38 @@ function ownImages(src: string | null | undefined) {
   return src && src.startsWith("/media/") ? { images: [abs(src)] } : {};
 }
 
+/**
+ * <lastmod> for pages built from a list: the date that list or its page template last
+ * changed. Bump the matching date when you edit one. (Fixed pages carry their own date in
+ * SITE_PAGES.) A real date beats "now": Google ignores a lastmod that changes every crawl.
+ */
+const LIST_UPDATED = {
+  services: "2026-12-04",
+  industries: "2026-12-04",
+  events: "2026-12-03",
+  locations: "2026-12-04",
+  work: "2026-11-16",
+} as const;
+const day = (d: string) => new Date(`${d}T12:00:00Z`);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getPortfolio();
-  const now = new Date();
-  const staticPages = SITE_PAGES.map(({ path, top }) => ({
+  // noindex pages (e.g. /test-reel, a DC/Miami venue offer) stay off the sitemap.
+  const staticPages = SITE_PAGES.filter((p) => !p.noindex).map(({ path, top, updated }) => ({
     url: `${env.siteUrl}${path}`,
-    lastModified: now,
+    lastModified: day(updated),
     changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
     priority: path === "" ? 1 : top ? 0.9 : 0.6,
   }));
   return [
     ...staticPages,
-    ...AGENCY_SERVICES.map((s) => ({ url: `${env.siteUrl}/services/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85, ...ownImages(s.image) })),
-    ...INDUSTRY_PAGES.map((i) => ({ url: `${env.siteUrl}/industries/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(i.examples[0]?.src) })),
-    ...EVENT_AREA_PAGES.map((a) => ({ url: `${env.siteUrl}/events/${a.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(a.photos[0]?.src) })),
-    ...LOCATIONS.map((l) => ({ url: `${env.siteUrl}/locations/${l.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...AGENCY_SERVICES.map((s) => ({ url: `${env.siteUrl}/services/${s.slug}`, lastModified: day(LIST_UPDATED.services), changeFrequency: "monthly" as const, priority: 0.85, ...ownImages(s.image) })),
+    ...INDUSTRY_PAGES.map((i) => ({ url: `${env.siteUrl}/industries/${i.slug}`, lastModified: day(LIST_UPDATED.industries), changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(i.examples[0]?.src) })),
+    ...EVENT_AREA_PAGES.map((a) => ({ url: `${env.siteUrl}/events/${a.slug}`, lastModified: day(LIST_UPDATED.events), changeFrequency: "monthly" as const, priority: 0.8, ...ownImages(a.photos[0]?.src) })),
+    ...LOCATIONS.map((l) => ({ url: `${env.siteUrl}/locations/${l.slug}`, lastModified: day(LIST_UPDATED.locations), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...projects.map((p) => ({
       url: `${env.siteUrl}/work/${p.slug}`,
-      lastModified: now,
+      lastModified: day(LIST_UPDATED.work),
       changeFrequency: "monthly" as const,
       priority: 0.7,
       ...ownImages(p.cover_image_url),

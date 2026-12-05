@@ -381,7 +381,7 @@ test("66: /links has three big links for the Instagram bio and stays out of Goog
 test("57: one page list feeds both sitemaps, and every fixed page is linked from the all-pages page", () => {
   const sitemap = src("src/app/sitemap.ts");
   const html = src("src/app/(marketing)/site-map/page.tsx");
-  assert.match(sitemap, /SITE_PAGES\.map/);
+  assert.match(sitemap, /SITE_PAGES\.filter\(\(p\) => !p\.noindex\)\.map/);
   assert.match(html, /SITE_PAGES\.filter/);
   for (const list of ["AGENCY_SERVICES", "INDUSTRY_PAGES", "EVENT_AREA_PAGES", "LOCATIONS", "ARTICLES", "getPortfolio"]) {
     assert.ok(sitemap.includes(list), `sitemap.xml has ${list}`);
@@ -399,9 +399,22 @@ test("57: every listed page exists, is listed once, and has a real link from ano
     if (p.path === "") continue;
     const file = has(`src/app/(marketing)${p.path}/page.tsx`) ? `src/app/(marketing)${p.path}/page.tsx` : `src/app${p.path}/page.tsx`;
     assert.ok(has(file), `${p.path} has a page`);
-    assert.doesNotMatch(src(file), /index: false/, `${p.path} is not noindex`);
+    // A page flagged noindex (kept for people, off sitemap.xml) must say so on the page too.
+    if (p.noindex) assert.match(src(file), /index: false/, `${p.path} is noindex on the page`);
+    else assert.doesNotMatch(src(file), /index: false/, `${p.path} is not noindex`);
     // Apart from the all-pages list, some other page (or shared menu) must link to it.
     const quoted = new RegExp(`(href=|href: |path: )"${p.path}"`);
     assert.ok(elsewhere.some((f) => f !== file && quoted.test(src(f))), `${p.path} has a link besides the all-pages list`);
   }
+});
+
+test("Dec 5: sitemap.xml has real lastmod dates and leaves noindex pages out", async () => {
+  const { SITE_PAGES } = await import("@/lib/content/site-pages");
+  const sitemap = src("src/app/sitemap.ts");
+  assert.doesNotMatch(sitemap, /new Date\(\)/, "no 'modified right now' lastmod");
+  assert.match(sitemap, /filter\(\(p\) => !p\.noindex\)/);
+  for (const p of SITE_PAGES) assert.match(p.updated, /^20\d\d-\d\d-\d\d$/, `${p.path || "/"} has an updated date`);
+  const reel = SITE_PAGES.find((p) => p.path === "/test-reel");
+  assert.ok(reel?.noindex, "/test-reel is flagged noindex");
+  assert.match(src("src/app/(marketing)/test-reel/page.tsx"), /robots: \{ index: false/);
 });
