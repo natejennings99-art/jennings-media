@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <p>To schedule and deliver services, send booking and delivery notifications, process payments, provide support and improve our services. We send marketing emails only if you opt in, and you can unsubscribe at any time.</p>
       <h2>Sharing</h2>
-      <p>We share information only with service providers that help us operate — hosting and database (Supabase, Vercel), payments (Stripe), email (Resend) and, if enabled, SMS (Twilio) — and when required by law. We never sell personal information.</p>
+      <p>We share information only with service providers that help us operate — hosting (Render), database (Supabase), payments (Stripe), email (Google Gmail or Resend) and, if enabled, SMS (Twilio) — and when required by law. We never sell personal information.</p>
       <h2>Media</h2>
       <p>Property media is stored privately and shared only through your dashboard and the links you choose to share. We may feature select work in our portfolio unless you ask us not to.</p>
       <h2>Your choices</h2>
