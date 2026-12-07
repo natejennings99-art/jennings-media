@@ -47,3 +47,21 @@ test("SEO pages: at least one other page links to each", () => {
     assert.ok(linked, `${slug} has an internal link`);
   }
 });
+
+test("every page that sets its own openGraph also sets a share image (it replaces the inherited one)", () => {
+  const files = allSources(join(ROOT, "src/app")).filter((f) => f !== join(ROOT, "src/app/layout.tsx"));
+  for (const f of files) {
+    const s = readFileSync(f, "utf8");
+    if (!/\bopenGraph:/.test(s)) continue;
+    assert.match(s, /\bopenGraph:[\s\S]*?\bimages:/, `${f.slice(ROOT.length + 1)} sets openGraph without images`);
+  }
+});
+
+test("route handlers redirect to the public site URL, never the request origin (Render serves it as localhost:10000)", () => {
+  const routes = allSources(join(ROOT, "src/app")).filter((f) => /route\.ts$/.test(f));
+  for (const f of routes) {
+    const s = readFileSync(f, "utf8");
+    if (!s.includes("NextResponse.redirect")) continue;
+    assert.doesNotMatch(s, /nextUrl\.origin|\{[^}]*\borigin\b[^}]*\}\s*=\s*request\.nextUrl|new URL\([^)]*request\.url/, f.slice(ROOT.length + 1));
+  }
+});

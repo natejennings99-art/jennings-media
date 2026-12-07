@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Book a Real Estate Shoot",
     description: `Request a Tampa Bay real estate photo, video or drone shoot.${line ? ` ${line}, priced by home size.` : ""} We confirm within one business day.`,
     alternates: { canonical: "/book" },
-    openGraph: { url: "/book" },
+    openGraph: { url: "/book", images: [{ url: "/media/photos/craftsman-exterior.jpg" }] },
   };
 }
 

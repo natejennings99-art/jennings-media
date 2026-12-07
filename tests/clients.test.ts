@@ -82,10 +82,12 @@ test("reviews groundwork: no made-up reviews, /review redirects home until the G
   const { organizationSchema } = await import("@/components/seo/json-ld");
   const { DEFAULT_SETTINGS } = await import("@/lib/content/defaults");
   const { GET } = await import("@/app/review/route");
+  const { env } = await import("@/lib/env");
   for (const r of REAL_REVIEWS) assert.ok(!/\[(ADD|CLIENT)/.test(`${r.author_name} ${r.quote}`), "placeholder review left in the list");
-  const res = GET(new Request("https://jennings-media.com/review"));
+  // The fallback is the public site URL, not the request's origin (Render hands the app https://localhost:10000).
+  const res = GET();
   assert.equal(res.status, 307);
-  assert.equal(res.headers.get("location"), BRAND.googleReviewUrl || "https://jennings-media.com/");
+  assert.equal(res.headers.get("location"), BRAND.googleReviewUrl || `${env.siteUrl}/`);
   const sameAs = organizationSchema(DEFAULT_SETTINGS).sameAs as string[];
   assert.ok(sameAs.every(Boolean), "no empty URLs in sameAs");
   assert.ok(!JSON.stringify(organizationSchema(DEFAULT_SETTINGS)).includes("aggregateRating"));

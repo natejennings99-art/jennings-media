@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: caseTitle(p),
     description: clip(p.summary ?? p.description ?? undefined),
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { url: `/work/${p.slug}`, images: p.cover_image_url ? [{ url: p.cover_image_url }] : undefined },
+    // A page-level openGraph replaces the inherited one, so fall back to the site card, never no image.
+    openGraph: { url: `/work/${p.slug}`, images: [{ url: p.cover_image_url ?? "/opengraph-image" }] },
   };
 }
 

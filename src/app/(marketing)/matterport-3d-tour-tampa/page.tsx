@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // "Matterport 3D Tours in Tampa from $199" + " | Jennings Media" = 55 characters.
   const title = `Matterport 3D Tours in Tampa${price}`;
   const description = `Matterport 3D tours in Tampa Bay${price}, priced by home size. Dollhouse and floor-plan views, branded and MLS links, delivered in 48 hours.`;
-  return { title, description, alternates: { canonical: PATH }, openGraph: { title, description, url: PATH } };
+  return { title, description, alternates: { canonical: PATH }, openGraph: { title, description, url: PATH, images: [{ url: "/opengraph-image" }] } };
 }
 
 const WHEN_IT_HELPS = [

@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Real Estate Photography & Video Pricing",
     description: `Tampa Bay real estate media prices: ${packageLine || line}. Scales with home size; add-ons listed.`,
     alternates: { canonical: "/pricing" },
-    openGraph: { url: "/pricing" },
+    openGraph: { url: "/pricing", images: [{ url: "/media/photos/craftsman-exterior.jpg" }] },
   };
 }
 
