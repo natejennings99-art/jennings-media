@@ -27,7 +27,7 @@ Environment variables live in Render → `jennings-media` → **Environment** (n
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, share images (set to `https://jennings-media.com`) |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | Leads, applicants and bookings are not saved to the database (they still reach the server log and email) |
-| `RESEND_API_KEY` (+ `EMAIL_FROM`) | No lead/booking emails to natejennings99@gmail.com |
+| `RESEND_API_KEY` (+ `EMAIL_FROM`), or instead `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (+ optional `SMTP_FROM`) | No lead/booking emails to natejennings99@gmail.com. Gmail: `smtp.gmail.com`, `465`, the Gmail address, a Google app password |
 | `REPORT_KEY` | `GET /api/stats` (weekly numbers) returns 503 |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Online payment is hidden; "pay after the shoot" only |
 

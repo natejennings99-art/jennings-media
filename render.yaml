@@ -1,6 +1,7 @@
 # Render Blueprint — same stack as the Tampa Maids site (GitHub + Render + custom domain).
 # Dashboard → New → Blueprint → pick this repo. Add Stripe / Resend / Supabase keys under
-# Environment afterwards (see README "Getting paid & getting leads").
+# Environment afterwards (see README "Getting paid & getting leads"). No Resend key? Lead emails
+# can go through Gmail instead: set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS (+ optional SMTP_FROM).
 services:
   - type: web
     name: jennings-media
