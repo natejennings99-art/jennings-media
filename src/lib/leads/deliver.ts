@@ -1,11 +1,12 @@
 import "server-only";
 import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { env, features } from "@/lib/env";
+import { env, features, serverEnv } from "@/lib/env";
 import { getSettings } from "@/lib/data/public";
 import { adminRecipients, brandOf, sendLogged } from "@/lib/notifications";
 import { clientIp, hashIp, rateLimit } from "@/lib/rate-limit";
 import type { Brand, EmailContent } from "@/lib/email/templates";
+import { copyLeadToTracker } from "./pipeline";
 
 /**
  * "Never lose a lead" plumbing shared by every public form.
@@ -59,6 +60,7 @@ export interface ContactLeadRecord {
  * insert failed — in both cases the lead has been written to the log instead.
  */
 export async function saveContactLead(record: ContactLeadRecord, ipHash: string): Promise<{ id: string | null; saved: boolean }> {
+  if (serverEnv.pipelineInboundUrl && serverEnv.reportKey) after(() => copyLeadToTracker(record, serverEnv.pipelineInboundUrl, serverEnv.reportKey));
   if (!features.supabaseAdmin) {
     logLeadLine(record.source_path, { ...record, reason: "no database configured" });
     return { id: null, saved: false };

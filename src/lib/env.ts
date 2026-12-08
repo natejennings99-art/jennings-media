@@ -78,6 +78,15 @@ export const serverEnv = {
   get reportKey() {
     return process.env.REPORT_KEY || "";
   },
+  /**
+   * Where to copy each client lead into Nate's shared lead tracker (the Tampa Maids site's
+   * /pipeline), e.g. https://tampamaidscleaning.com/api/pipeline/inbound. Sent with REPORT_KEY
+   * as x-report-key. Off unless both are set.
+   */
+  get pipelineInboundUrl() {
+    const u = (process.env.PIPELINE_INBOUND_URL || "").trim();
+    return /^https?:\/\//.test(u) ? u : "";
+  },
   get googleMapsApiKey() {
     return process.env.GOOGLE_MAPS_API_KEY || "";
   },

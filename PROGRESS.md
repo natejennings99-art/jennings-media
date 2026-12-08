@@ -26,8 +26,12 @@ Checked each page in a browser at phone size (375×812): no sideways scrolling.
 - In the creator outline, the creator gets paid even if the client pays late. Marked for the lawyer to confirm.
 - The service agreement offers "license vs. full ownership" as a lawyer choice. A license matches what /terms already says.
 
+### Added after the batch (same day)
+- **Leads go to your lead tracker.** Every client lead from this site can now also be copied into the Tampa Maids `/pipeline` tracker as a Jennings Media lead. It's off until `PIPELINE_INBOUND_URL` and `REPORT_KEY` are set in Render (steps at the end of `JM-SETUP.md`). If the tracker is down, nothing changes for the visitor. New test added (48 pass).
+- **/join form tested** at phone size: test application saved, thank-you message shown.
+
 ### Not tested
-- The /join form itself (unchanged this batch).
+- The copy to the real tracker (needs the Tampa Maids pipeline live and the key set).
 - Real email delivery: on this computer, emails are saved to a local `.outbox` folder, not sent.
 
 ### Only Nate can do
@@ -36,3 +40,4 @@ Checked each page in a browser at phone size (375×812): no sideways scrolling.
 3. Send `docs/creator-agreement-outline.md` and `docs/service-agreement-outline.md` to a Florida lawyer. Don't use them before then.
 4. After each job, fill in `docs/case-study-template.md` and get the client's OK in writing.
 5. Look over /start, then merge this branch and deploy when you're happy.
+6. Optional: to see Jennings Media leads in the Tampa Maids `/pipeline`, add `PIPELINE_INBOUND_URL` in Render (end of `JM-SETUP.md`). Needs the report key set first.

@@ -109,3 +109,24 @@ test("/api/stats groups applicants by stage with zeros for empty stages", () => 
   assert.deepEqual(by, { applied: 2, contacted: 0, trial_shoot: 0, active: 1, no: 0 });
   assert.equal(sinceDays(7, Date.UTC(2026, 10, 8)), "2026-11-01T00:00:00.000Z");
 });
+
+test("lead tracker copy: sends the shared key and the fields the Tampa Maids tracker reads", async () => {
+  const { copyLeadToTracker } = await import("@/lib/leads/pipeline");
+  const lead = { name: "Test Cafe Owner", email: "", phone: "(813) 555-0123", company: "Test Cafe", need: "Free 15-minute call", message: "Best time: Morning", source_path: "/start" };
+  let sent: { url: string; init: RequestInit } | null = null;
+  const ok = await copyLeadToTracker(lead, "https://tm.example/api/pipeline/inbound", "k3y", (async (url: string, init: RequestInit) => {
+    sent = { url, init };
+    return new Response("{}", { status: 200 });
+  }) as unknown as typeof fetch);
+  assert.ok(ok);
+  assert.ok(sent);
+  const { url, init } = sent as { url: string; init: RequestInit };
+  assert.equal(url, "https://tm.example/api/pipeline/inbound");
+  assert.equal((init.headers as Record<string, string>)["x-report-key"], "k3y");
+  assert.deepEqual(JSON.parse(String(init.body)), { name: "Test Cafe Owner", email: "", phone: "(813) 555-0123", company: "Test Cafe", type: "Free 15-minute call", source: "jennings-media.com/start", note: "Best time: Morning" });
+  // A down tracker never throws into the form.
+  const failed = await copyLeadToTracker(lead, "https://tm.example/x", "k3y", (async () => {
+    throw new Error("offline");
+  }) as unknown as typeof fetch);
+  assert.equal(failed, false);
+});
