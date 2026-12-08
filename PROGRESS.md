@@ -30,7 +30,11 @@ Checked each page in a browser at phone size (375×812): no sideways scrolling.
 - **Leads go to your lead tracker.** Every client lead from this site can now also be copied into the Tampa Maids `/pipeline` tracker as a Jennings Media lead. It's off until `PIPELINE_INBOUND_URL` and `REPORT_KEY` are set in Render (steps at the end of `JM-SETUP.md`). If the tracker is down, nothing changes for the visitor. New test added (48 pass).
 - **/join form tested** at phone size: test application saved, thank-you message shown.
 
+- **Case studies show on /work.** Once a case study is published in `src/lib/content/case-studies.ts`, it gets a card in a "Case studies" section on /work (drafts show only on your computer, marked "Draft"). The section stays hidden while there are none.
+- **Safety check for case studies.** `npm test` now fails if a published case study still has a blank like `[CLIENT NAME]` or `[e.g. …]`, has no image, or reuses another one's web address (49 tests pass).
+
 ### Not tested
+- The /work "Case studies" section with a real entry (there are none yet).
 - The copy to the real tracker (needs the Tampa Maids pipeline live and the key set).
 - Real email delivery: on this computer, emails are saved to a local `.outbox` folder, not sent.
 

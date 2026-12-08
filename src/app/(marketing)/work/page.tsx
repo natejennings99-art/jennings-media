@@ -13,6 +13,7 @@ import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import { showPlaceholders } from "@/lib/content/offers";
 import { ProjectSlot } from "@/components/agency/project-slot";
 import { TransitionLink } from "@/components/experience/transition";
+import { CASE_STUDIES } from "@/lib/content/case-studies";
 
 export const revalidate = 300;
 
@@ -26,6 +27,9 @@ export default async function WorkPage({ searchParams }: PageProps<"/work">) {
   const [projects, params] = await Promise.all([getPortfolio(), searchParams]);
   const industry = typeof params.industry === "string" ? params.industry : null;
   const placeholders = showPlaceholders();
+  // Case studies from src/lib/content/case-studies.ts. Live site: published only. While working
+  // on the site, drafts show too (marked "Draft") so you can check them before you publish.
+  const caseStudies = CASE_STUDIES.filter((c) => c.published || placeholders);
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
@@ -33,6 +37,31 @@ export default async function WorkPage({ searchParams }: PageProps<"/work">) {
         Brand films, listing launches, client events and social content — shot, edited and launched by our team.
       </PageIntro>
       <WorkIndex projects={projects} industry={industry} />
+      {caseStudies.length > 0 && (
+        <section className="gutter pt-24 sm:pt-36" aria-labelledby="case-studies-title">
+          <SectionLabel className="mb-8">Case studies</SectionLabel>
+          <h2 id="case-studies-title" className="mb-10 max-w-[18ch] font-display text-[clamp(2rem,4vw,3.5rem)] text-bone-50">
+            The whole job, start to finish.
+          </h2>
+          <ul className="grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {caseStudies.map((c) => (
+              <li key={c.slug}>
+                <TransitionLink href={`/case-studies/${c.slug}`} className="group block" aria-label={`Case study: ${c.client}`}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink-900">
+                    {c.images[0] && <Image src={c.images[0].src} alt={c.images[0].alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />}
+                  </div>
+                  <p className="label mt-4 text-mist-500">
+                    {c.published ? "" : "Draft · "}
+                    {c.industry} · {c.city}
+                  </p>
+                  <p className="mt-1 text-[18px] font-semibold tracking-tight text-bone-50 group-hover:text-accent-300">{c.client}</p>
+                  <p className="mt-1 text-[14px] leading-snug text-mist-400">{c.summary}</p>
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="gutter py-24 sm:py-36" aria-labelledby="brand-photo-title">
         <SectionLabel className="mb-8">Brand photography</SectionLabel>
         <SplitReveal as="h2" id="brand-photo-title" className="mb-14 font-display text-section text-bone-50">
