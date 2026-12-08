@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/portfolio", destination: "/work", permanent: true },
+      // "Creators wanted" links in hiring posts can use either name; the page is /join.
+      { source: "/creators", destination: "/join", permanent: false },
+      { source: "/creators-wanted", destination: "/join", permanent: false },
       { source: "/portfolio/:slug", destination: "/work", permanent: true },
       // Real-estate service pages that used to live at /services/<slug> now live in the pricing table.
       { source: "/services/:slug(photography|drone-photography|drone-video|cinematic-video|social-media-reel|matterport-3d-tour|floor-plans|virtual-twilight|twilight-photography|property-website|marketing-kit)", destination: "/pricing", permanent: true },

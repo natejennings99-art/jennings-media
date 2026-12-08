@@ -18,7 +18,7 @@ export default function JoinPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Join our creator network", path: "/join" }])} />
       <PageIntro
-        label="Join our creator network"
+        label="Creators wanted · Tampa Bay & DC"
         title={
           <>
             Shoot with
