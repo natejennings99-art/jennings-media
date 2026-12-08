@@ -4,6 +4,7 @@ import { CALL } from "@/lib/content/call";
 import { PageIntro } from "@/components/agency/page-intro";
 import { SectionLabel } from "@/components/agency/section-label";
 import { CallForm } from "@/components/agency/call-form";
+import { BookingLink } from "@/components/agency/booking-link";
 import { TransitionLink } from "@/components/experience/transition";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 import { findPlan } from "@/lib/content/plans";
@@ -49,6 +50,7 @@ export default async function BookACallPage({ searchParams }: PageProps<"/book-a
           <CallForm note={note} />
         </div>
         <aside className="space-y-10 lg:col-span-4 lg:col-start-9 lg:pt-36">
+          <BookingLink />
           <div>
             <SectionLabel className="mb-4">Rather call or text?</SectionLabel>
             <a href={BRAND.phoneHref} className="text-lg text-bone-50 hover:text-accent-300">

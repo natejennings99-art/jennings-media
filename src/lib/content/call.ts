@@ -9,7 +9,7 @@ export { BEST_TIMES } from "./content-package";
 export const CALL_TOPICS = ["Photo", "Video", "Social content", "Not sure yet"] as const;
 
 /** Pages that carry the form. The lead is saved with the page it came from. */
-export const CALL_PAGES = ["/book-a-call", ...INDUSTRY_PAGES.map((i) => `/industries/${i.slug}`)] as [string, ...string[]];
+export const CALL_PAGES = ["/book-a-call", "/start", ...INDUSTRY_PAGES.map((i) => `/industries/${i.slug}`)] as [string, ...string[]];
 
 export const CALL = {
   name: "Free 15-minute call",

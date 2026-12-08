@@ -7,7 +7,7 @@
  * add the number to plans.ts and reference it here.
  */
 import { CONTENT_PACKAGE } from "./content-package";
-import { RETAINERS } from "./plans";
+import { RETAINERS, STARTER_SHOOT_PRICE } from "./plans";
 
 /**
  * Unfinished spots ("[PRICE]", "[ADD REAL PROJECT]") are shown while you work on the site
@@ -60,7 +60,7 @@ export const CONTENT_TIERS: ContentTier[] = [
   {
     slug: "single-shoot",
     name: "Single Shoot",
-    price: null, // [PRICE] — no one-off shoot price for local businesses exists yet.
+    price: STARTER_SHOOT_PRICE, // null until Nate sets it in plans.ts → "[PRICE]".
     per: "shoot",
     tagline: "One visit. Photos and short videos you keep.",
     features: ["One on-site shoot", "A set of edited photos", "Short vertical videos from the same visit", "No monthly commitment"],

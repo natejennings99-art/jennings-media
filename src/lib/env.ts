@@ -18,6 +18,12 @@ export const env = {
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
   googleAdsBookingLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_BOOKING_LABEL || "",
+  /**
+   * Self-serve booking page for the free 15-minute call (Google Calendar appointment schedule or
+   * Calendly), e.g. https://calendar.app.google/… or https://calendly.com/…/15min. Empty = not set
+   * up yet: the "Pick a time" button is hidden and the call-back form does the job alone.
+   */
+  bookingUrl: /^https:\/\//.test(process.env.NEXT_PUBLIC_BOOKING_URL || "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : "",
 };
 
 /** Server-only secrets. Never import this object into a Client Component. */
