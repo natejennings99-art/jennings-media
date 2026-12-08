@@ -3,6 +3,7 @@ import { getPortfolio } from "@/lib/data/public";
 import { AGENCY_SERVICES, ARTICLES } from "@/lib/content/agency";
 import { LOCATIONS } from "@/lib/content/seo";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
+import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { env } from "@/lib/env";
 
 export const revalidate = 3600;
@@ -43,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? { videos: [{ title: p.title, thumbnail_loc: abs(p.cover_image_url), description: p.summary ?? p.title, content_loc: abs(p.hover_video_url) }] }
         : {}),
     })),
+    ...CASE_STUDIES.filter((c) => c.published).map((c) => ({ url: `${env.siteUrl}/case-studies/${c.slug}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.7, ...ownImages(c.images[0]?.src) })),
     ...ARTICLES.map((a) => ({ url: `${env.siteUrl}/insights/${a.slug}`, lastModified: new Date(`${a.date}T12:00:00Z`), changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }
