@@ -18,6 +18,33 @@ they only take effect after that rebuild.
 Never put keys or passwords in the code, a chat, an email or a text. They only
 ever go into Render.
 
+## FIX FIRST (found 2026-12-08): Jennings Media leads are not reaching you
+
+The live site reports `"email":false` and `"supabase":false`. So every Jennings Media form
+(contact, book a call, content package, creators) saves the lead **only in the Render log**,
+where nobody looks. The visitor sees a "text or email Nate instead" button, but many won't use it.
+
+**5-minute fix, no new account:** use the same Gmail app password Tampa Maids already uses.
+
+1. Find the Gmail app password: Render → **tampa-maids-cleaning** → Environment → copy the
+   value of `SMTP_PASS` (or make a new one at <https://myaccount.google.com/apppasswords>).
+2. Render → **jennings-media** → Environment → add:
+
+   | Key | Value |
+   |---|---|
+   | `SMTP_HOST` | `smtp.gmail.com` |
+   | `SMTP_PORT` | `465` |
+   | `SMTP_USER` | `natejennings99@gmail.com` |
+   | `SMTP_PASS` | the app password (paste it, spaces are fine) |
+
+3. **Save, rebuild, and deploy.** Check: <https://jennings-media.com/api/health> shows
+   `"email":true`. Then send the /book-a-call form once with your own phone number. The
+   email should land in your Gmail.
+4. **Old leads:** Render → jennings-media → **Logs** → search `[lead]`. Every lead the site
+   received so far is there, one line each. Answer them.
+
+Resend (section 2) is still the better long-term choice, but this gets leads to you today.
+
 ## Status, most important first
 
 | # | Setting | Live status | What's off without it |
