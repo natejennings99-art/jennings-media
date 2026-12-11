@@ -81,6 +81,14 @@ export const PACKAGES: Plan[] = [
  */
 export const CONTENT_PACKAGE_PRICE = 1500;
 
+/**
+ * The low-cost starter: one shoot, no monthly plan. Used on /start and /services#packages.
+ * NOT SET YET: null shows "[PRICE]" while working on the site and "Quoted on your call" on the
+ * live site. [Nate: confirm a price. Suggested: $395 for one shoot of up to 2 hours,
+ * 15 edited photos and 1 short vertical video.] Type the number here, e.g. 395.
+ */
+export const STARTER_SHOOT_PRICE: number | null = null;
+
 export const findPlan = (slug: string | undefined) => [...RETAINERS, ...PACKAGES].find((p) => p.slug === slug) ?? null;
 
 export const formatPlanPrice = (p: Plan) => `$${p.price.toLocaleString("en-US")}`;

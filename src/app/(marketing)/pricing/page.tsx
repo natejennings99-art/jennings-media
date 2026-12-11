@@ -193,6 +193,8 @@ export default async function PricingPage() {
             <TransitionLink href="/luxury-presence-alternative" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">vs. Luxury Presence</TransitionLink>
             {" · "}
             <TransitionLink href="/plans" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">Marketing plans</TransitionLink>
+            {" · "}
+            <TransitionLink href="/services#packages" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">Not an agent? Packages for local businesses</TransitionLink>
           </p>
         </div>
         <div className="lg:col-span-8">

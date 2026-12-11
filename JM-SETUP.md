@@ -18,6 +18,33 @@ they only take effect after that rebuild.
 Never put keys or passwords in the code, a chat, an email or a text. They only
 ever go into Render.
 
+## FIX FIRST (found 2026-12-08): Jennings Media leads are not reaching you
+
+The live site reports `"email":false` and `"supabase":false`. So every Jennings Media form
+(contact, book a call, content package, creators) saves the lead **only in the Render log**,
+where nobody looks. The visitor sees a "text or email Nate instead" button, but many won't use it.
+
+**5-minute fix, no new account:** use the same Gmail app password Tampa Maids already uses.
+
+1. Find the Gmail app password: Render → **tampa-maids-cleaning** → Environment → copy the
+   value of `SMTP_PASS` (or make a new one at <https://myaccount.google.com/apppasswords>).
+2. Render → **jennings-media** → Environment → add:
+
+   | Key | Value |
+   |---|---|
+   | `SMTP_HOST` | `smtp.gmail.com` |
+   | `SMTP_PORT` | `465` |
+   | `SMTP_USER` | `natejennings99@gmail.com` |
+   | `SMTP_PASS` | the app password (paste it, spaces are fine) |
+
+3. **Save, rebuild, and deploy.** Check: <https://jennings-media.com/api/health> shows
+   `"email":true`. Then send the /book-a-call form once with your own phone number. The
+   email should land in your Gmail.
+4. **Old leads:** Render → jennings-media → **Logs** → search `[lead]`. Every lead the site
+   received so far is there, one line each. Answer them.
+
+Resend (section 2) is still the better long-term choice, but this gets leads to you today.
+
 ## Status, most important first
 
 | # | Setting | Live status | What's off without it |
@@ -247,3 +274,23 @@ curl -s -H "x-report-key: $(security find-generic-password -s jennings-media-rep
 If the key ever leaks, delete it in Keychain Access, generate a new one with
 `python3 -c "import secrets;print(secrets.token_urlsafe(32))"`, save it the
 same way, and paste it into both services again.
+
+---
+
+## Send website leads to your lead tracker (optional, added 2026-12-07)
+
+Every client lead from this site (contact form, book a call, /start, content package) can
+also be copied into your shared lead tracker on the Tampa Maids site (`/pipeline`), marked
+as Jennings Media. Creator applications from /join are not copied.
+
+It needs the Tampa Maids pipeline work (branch `claude/batch2-pipeline-19e40a`) to be live
+and the same report key in both services (see "Link the two sites" above). Then add one
+more value in Render → **jennings-media** → **Environment**:
+
+| Key | Value |
+|---|---|
+| `PIPELINE_INBOUND_URL` | `https://tampamaidscleaning.com/api/pipeline/inbound` |
+
+Click **Save, rebuild, and deploy**. Check: send the /book-a-call form once, then open
+/pipeline on Tampa Maids. The lead should be there with business = Jennings Media.
+If the copy fails, the lead is still saved and emailed here as before.

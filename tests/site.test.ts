@@ -54,3 +54,20 @@ test("each insight article ends with an offer: real estate gets the free reel, t
     assert.ok(!/checkout|pay online/i.test(`${o.title} ${o.text} ${o.cta}`), a.slug);
   }
 });
+
+test("case studies: unique web addresses, and nothing unfinished goes live", async () => {
+  const { CASE_STUDIES, TEMPLATE } = await import("@/lib/content/case-studies");
+  const slugs = [...CASE_STUDIES, TEMPLATE].map((c) => c.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "two case studies share a slug");
+  for (const c of CASE_STUDIES) {
+    assert.match(c.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `${c.slug}: use lowercase words joined by dashes`);
+    assert.notEqual(c.slug, "template", "rename the copied template's slug");
+    if (!c.published) continue;
+    // A published case study must not still contain "[CLIENT NAME]"-style blanks.
+    assert.doesNotMatch(JSON.stringify(c), /\[(e\.g\.|[A-Z][A-Z ,.:'()-]{2,})/, `${c.slug}: fill in every [BLANK] before publishing`);
+    assert.ok(c.images.length > 0, `${c.slug}: add at least one image`);
+    assert.ok(c.summary.length > 0 && c.problem.length > 0, `${c.slug}: summary and problem are required`);
+  }
+  // The template itself is never published.
+  assert.equal(TEMPLATE.published, false);
+});

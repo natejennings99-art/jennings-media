@@ -18,6 +18,12 @@ export const env = {
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
   googleAdsBookingLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_BOOKING_LABEL || "",
+  /**
+   * Self-serve booking page for the free 15-minute call (Google Calendar appointment schedule or
+   * Calendly), e.g. https://calendar.app.google/… or https://calendly.com/…/15min. Empty = not set
+   * up yet: the "Pick a time" button is hidden and the call-back form does the job alone.
+   */
+  bookingUrl: /^https:\/\//.test(process.env.NEXT_PUBLIC_BOOKING_URL || "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : "",
 };
 
 /** Server-only secrets. Never import this object into a Client Component. */
@@ -71,6 +77,15 @@ export const serverEnv = {
   /** Shared secret for the read-only GET /api/stats report (sent as the x-report-key header). */
   get reportKey() {
     return process.env.REPORT_KEY || "";
+  },
+  /**
+   * Where to copy each client lead into Nate's shared lead tracker (the Tampa Maids site's
+   * /pipeline), e.g. https://tampamaidscleaning.com/api/pipeline/inbound. Sent with REPORT_KEY
+   * as x-report-key. Off unless both are set.
+   */
+  get pipelineInboundUrl() {
+    const u = (process.env.PIPELINE_INBOUND_URL || "").trim();
+    return /^https?:\/\//.test(u) ? u : "";
   },
   get googleMapsApiKey() {
     return process.env.GOOGLE_MAPS_API_KEY || "";
