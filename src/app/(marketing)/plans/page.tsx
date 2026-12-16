@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FormBackup } from "@/components/agency/form-backup";
 import { ArrowUpRight, Check } from "lucide-react";
 import { features } from "@/lib/env";
 import { getSettings } from "@/lib/data/public";
@@ -103,6 +104,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/plans">) {
             <PlanCard key={p.slug} plan={p} enabled={features.stripe} />
           ))}
         </div>
+        <FormBackup className="mt-6" failed={status === "error" || status === "unavailable"} />
       </section>
 
       <section className="gutter pb-24 sm:pb-32" aria-labelledby="packages-title">
@@ -117,6 +119,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/plans">) {
             <PlanCard key={p.slug} plan={p} enabled={features.stripe} />
           ))}
         </div>
+        <FormBackup className="mt-6" failed={status === "error" || status === "unavailable"} />
         <div className="mt-14 grid gap-6 text-[15px] text-mist-400 sm:grid-cols-3">
           <p>
             Need something bigger or custom?{" "}

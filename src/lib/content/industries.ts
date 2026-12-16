@@ -31,6 +31,8 @@ export type IndustryPage = {
   examples: IndustryExample[];
   /** One more useful page for this visitor. */
   related: { href: string; label: string };
+  /** A second offer made for this kind of client (the Tampa Maids bundles). */
+  bundle?: { href: string; label: string };
 };
 
 const AREA = "Tampa, St. Pete and Clearwater";
@@ -93,6 +95,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { src: "/media/photos/great-room.jpg", alt: "Vaulted great room", caption: "Great room from one of our listing shoots", w: 1600, h: 1067 },
     ],
     related: { href: "/real-estate", label: "See all real estate media" },
+    bundle: { href: "/listing-media-and-pre-sale-clean", label: "Add a pre-sale clean before the shoot" },
   },
   {
     slug: "salons",
@@ -135,6 +138,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { src: "/media/photos/spa-bath.jpg", alt: "Spa bath with freestanding tub, 3605 17th Street N", caption: "Bathroom from a home we shot for a sale listing", w: 1600, h: 1067 },
     ],
     related: { href: "/real-estate", label: "See our home photography" },
+    bundle: { href: "/airbnb-photos-and-cleaning", label: "Bundle photos with a turnover clean" },
   },
   {
     slug: "e-commerce",

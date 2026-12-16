@@ -44,6 +44,19 @@ export default async function LocationPage({ params }: PageProps<"/locations/[ci
   const work = local.length ? local : projects.filter((p) => p.is_featured).slice(0, 2);
   const services = RE_SLUGS.map((slug) => catalog.services.find((s) => s.slug === slug && s.is_bookable)).filter((s) => s !== undefined);
   const fl = l.region === "FL";
+  // Cities with their own published work (DC) show it near the top: proof before prices.
+  const workSection = work.length > 0 && (
+    <section className="py-16 sm:py-24" aria-labelledby="loc-work-title">
+      <h2 id="loc-work-title" className="gutter mb-10">
+        <SectionLabel>{local.length ? `Recent work around ${l.short}` : "Recent work"}</SectionLabel>
+      </h2>
+      <div className="gutter grid gap-10 md:grid-cols-2">
+        {work.slice(0, 4).map((p) => (
+          <CaseCard key={p.id} project={p} layout="grid" />
+        ))}
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -83,7 +96,24 @@ export default async function LocationPage({ params }: PageProps<"/locations/[ci
             </li>
           ))}
         </ul>
+        {l.highlights && (
+          <>
+            <h3 className="label mt-12 mb-5 text-mist-500">Why {l.short} agents book us</h3>
+            <ul className="grid max-w-5xl gap-x-10 gap-y-4 sm:grid-cols-2">
+              {l.highlights.map((h) => (
+                <li key={h.slice(0, 24)} className="flex gap-3 text-[16px] leading-relaxed text-mist-200">
+                  <Check className="mt-1.5 size-4 shrink-0 text-accent-300" /> {h}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10">
+              <BookCtaRow />
+            </div>
+          </>
+        )}
       </section>
+
+      {local.length > 0 && workSection}
 
       {services.length > 0 && (
         <section className="gutter py-16 sm:py-24" aria-labelledby="loc-services-title">
@@ -173,18 +203,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[ci
         </div>
       </section>
 
-      {work.length > 0 && (
-        <section className="py-16 sm:py-24" aria-labelledby="loc-work-title">
-          <h2 id="loc-work-title" className="gutter mb-10">
-            <SectionLabel>{local.length ? `Recent work around ${l.short}` : "Recent work"}</SectionLabel>
-          </h2>
-          <div className="gutter grid gap-10 md:grid-cols-2">
-            {work.slice(0, 4).map((p) => (
-              <CaseCard key={p.id} project={p} layout="grid" />
-            ))}
-          </div>
-        </section>
-      )}
+      {!local.length && workSection}
 
       <section className="gutter pb-16" aria-labelledby="loc-business-title">
         <h2 id="loc-business-title" className="label mb-4 text-mist-500">For {l.short} businesses</h2>
@@ -208,6 +227,12 @@ export default async function LocationPage({ params }: PageProps<"/locations/[ci
             Real estate media
             <ArrowUpRight className="size-4" />
           </TransitionLink>
+          {l.links?.map((x) => (
+            <TransitionLink key={x.href} href={x.href} className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-[14px] text-bone-50 hover:border-accent-300">
+              {x.label}
+              <ArrowUpRight className="size-4" />
+            </TransitionLink>
+          ))}
           {fl && (
             <>
               <TransitionLink href="/free-listing-reel" className="group inline-flex h-11 items-center gap-2 rounded-full border border-accent-300/50 px-5 text-[14px] text-accent-300 hover:border-accent-300">

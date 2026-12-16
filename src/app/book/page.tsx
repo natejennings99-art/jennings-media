@@ -7,6 +7,7 @@ import { todayYmd } from "@/lib/scheduling/tz";
 import { releaseAbandonedBooking } from "@/lib/booking/payments";
 import { BookingSoon } from "@/components/booking/booking-soon";
 import { BRAND } from "@/lib/brand";
+import { FormBackup } from "@/components/agency/form-backup";
 
 export default async function BookPage({ searchParams }: PageProps<"/book">) {
   const params = await searchParams;
@@ -40,6 +41,7 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
   }
 
   return (
+    <>
     <BookingWizard
       catalog={catalog}
       timezone={settings.timezone}
@@ -56,5 +58,10 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
         cancelled: Boolean(one(params.cancelled)),
       }}
     />
+    {/* Backup contact under the wizard; the bottom padding clears its fixed total bar. */}
+    <div className="container-page pb-40">
+      <FormBackup />
+    </div>
+    </>
   );
 }

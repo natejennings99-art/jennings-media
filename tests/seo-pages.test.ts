@@ -18,7 +18,7 @@ function allSources(dir: string): string[] {
 }
 
 test("SEO pages: canonical, FAQ schema, one H1, in the sitemap and on the real estate path list", async () => {
-  const sitemap = src("src/app/sitemap.ts");
+  const sitemap = src("src/app/sitemap.ts") + src("src/lib/content/site-pages.ts");
   const { REAL_ESTATE_PATH } = await import("@/lib/content/real-estate-cta");
   for (const slug of PAGES) {
     const s = page(slug);

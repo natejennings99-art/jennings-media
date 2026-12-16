@@ -1,5 +1,8 @@
 "use client";
 
+import { FormFeedback } from "@/components/agency/form-feedback";
+import { AttributionFields } from "@/components/analytics/attribution";
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { requestShoot } from "@/app/book/request-actions";
@@ -25,6 +28,7 @@ export function ShootRequestForm({ pkg, sqft }: { pkg?: string; sqft?: string })
   if (state?.ok) {
     return (
       <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8" role="status">
+        <FormFeedback state={state} />
         <span className="grid size-14 place-items-center rounded-full bg-accent-300 text-ink-950">
           <Check className="size-7" strokeWidth={2.5} />
         </span>
@@ -46,6 +50,7 @@ export function ShootRequestForm({ pkg, sqft }: { pkg?: string; sqft?: string })
   return (
     <form action={action} className="space-y-8" noValidate>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <AttributionFields />
       <input type="hidden" name="pkg" value={pkg ?? ""} />
       <div aria-hidden className="absolute -left-[9999px]">
         <label>
@@ -82,6 +87,8 @@ export function ShootRequestForm({ pkg, sqft }: { pkg?: string; sqft?: string })
           <ArrowUpRight className="size-4" />
         </span>
       </button>
+      <FormFeedback state={state} />
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

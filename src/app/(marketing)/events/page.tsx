@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { EVENT_AREAS, EVENT_FILMS, EVENT_OFFERS, EVENT_REELS } from "@/lib/content/events";
 import { DC_PHOTOS, EPG_PHOTOS, SILOS_PHOTOS } from "@/lib/content/photos";
 import { BRAND } from "@/lib/brand";
+import { EVENT_AREA_PAGES } from "@/lib/content/event-areas";
 import { FilmGrid, ReelRail } from "@/components/agency/film-wall";
 import { PhotoGallery } from "@/components/agency/photo-gallery";
 import { SectionLabel } from "@/components/agency/section-label";
@@ -14,8 +15,11 @@ import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Event Photography & Video in Tampa, FL",
-  description: "Corporate and event photography and 4K video across Tampa Bay \u2014 Westchase, Oldsmar, Safety Harbor, Clearwater and St. Pete \u2014 with same-week recaps.",
+  // Dec 2026: 106 Google views and 0 clicks on the old title. The new one leads with the
+  // words people type ("event photographer") and the description says what, where, how fast
+  // and how to reach us.
+  title: "Tampa Event Photographer & Videographer",
+  description: `Tampa Bay event photography and 4K video for company nights, team outings and community events. Recap video the same week. Call or text ${BRAND.phone}.`,
   alternates: { canonical: "/events" },
   openGraph: { images: [{ url: "/media/photos/suite-sunset.jpg" }] },
 };
@@ -157,9 +161,20 @@ export default function EventsPage() {
             <div key={a.region}>
               <h3 className="font-mono text-sm uppercase tracking-wide text-accent-300">{a.region}</h3>
               <ul className="mt-4 space-y-1.5 text-[15px] leading-relaxed text-mist-300">
-                {a.places.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
+                {a.places.map((p) => {
+                  const area = EVENT_AREA_PAGES.find((x) => x.name === p);
+                  return (
+                    <li key={p}>
+                      {area ? (
+                        <TransitionLink href={`/events/${area.slug}`} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+                          {p}
+                        </TransitionLink>
+                      ) : (
+                        p
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

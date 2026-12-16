@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBackup } from "@/components/agency/form-backup";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -111,7 +112,10 @@ export function AppShell({
             ))}
           </nav>
         </header>
-        <main className="px-4 py-8 sm:px-6 lg:px-10 lg:py-10">{children}</main>
+        <main className="px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+          {children}
+          <FormBackup className="no-print mt-12 border-t border-white/10 pt-6" />
+        </main>
       </div>
     </div>
   );

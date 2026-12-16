@@ -11,7 +11,6 @@ import { ExploreTiles } from "@/components/agency/explore-tiles";
 import { ClientsSection } from "@/components/agency/clients-section";
 import { PhotoWall } from "@/components/agency/photo-wall";
 import { Hero } from "@/components/agency/hero";
-import { TestReelOffer } from "@/components/agency/test-reel-offer";
 import { LogoMarquee } from "@/components/agency/logo-marquee";
 import { Showreel } from "@/components/agency/showreel";
 import { FeaturedWork } from "@/components/agency/featured-work";
@@ -50,7 +49,6 @@ export default async function HomePage() {
       <FeaturedWork projects={featured} />
       <ClientsSection clients={clients} />
       <RealEstateTeaser />
-      <TestReelOffer />
       <PhotoWall />
       <ReelsWall reels={REELS} />
       <FramesGallery frames={FRAMES} />

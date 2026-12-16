@@ -107,6 +107,14 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
               <RollText>Monthly content package</RollText>
               <ArrowUpRight className="size-3.5" />
             </TransitionLink>
+            <TransitionLink href="/instagram-audit" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
+              <RollText>Free Instagram audit</RollText>
+              <ArrowUpRight className="size-3.5" />
+            </TransitionLink>
+            <TransitionLink href="/referral" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
+              <RollText>Refer a business</RollText>
+              <ArrowUpRight className="size-3.5" />
+            </TransitionLink>
             <TransitionLink href="/pay" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
               <RollText>Make a payment</RollText>
               <ArrowUpRight className="size-3.5" />
@@ -129,7 +137,8 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
         <p>
           © {year} {BRAND.name}. All rights reserved.
         </p>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <TransitionLink href="/site-map" className="hover:text-bone-50">All pages</TransitionLink>
           <TransitionLink href="/privacy" className="hover:text-bone-50">Privacy</TransitionLink>
           <TransitionLink href="/terms" className="hover:text-bone-50">Terms</TransitionLink>
           <Link href="/login" className="hover:text-bone-50">Client login</Link>

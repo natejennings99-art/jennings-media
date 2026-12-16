@@ -140,6 +140,12 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             {ind.related.label}
             <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
           </TransitionLink>
+          {ind.bundle && (
+            <TransitionLink href={ind.bundle.href} className="group mt-4 flex w-fit items-center gap-2 text-[14px] font-semibold tracking-[0.04em] text-accent-300 uppercase hover:text-bone-50">
+              {ind.bundle.label}
+              <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
+            </TransitionLink>
+          )}
         </div>
       </section>
 

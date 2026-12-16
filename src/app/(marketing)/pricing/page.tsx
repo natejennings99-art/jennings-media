@@ -110,8 +110,9 @@ export default async function PricingPage() {
                       </span>
                     ))
                   ) : (
-                    <span className="text-[13px] text-mist-400">
-                      Flat rate{s.unit_label ? ` per ${s.unit_label}` : ""}
+                    <span className="rounded-full border border-white/10 px-2.5 py-1 text-[12px] text-mist-300">
+                      Flat rate · {formatMoney(startingPrice(s))}
+                      {s.unit_label ? ` per ${s.unit_label}` : ""}
                     </span>
                   )}
                 </div>

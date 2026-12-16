@@ -7,6 +7,7 @@ import { adminRecipients, brandOf, sendLogged } from "@/lib/notifications";
 import { clientIp, hashIp, rateLimit } from "@/lib/rate-limit";
 import type { Brand, EmailContent } from "@/lib/email/templates";
 import { copyLeadToTracker } from "./pipeline";
+import { hasAttribution, leadSource, withAttributionFooter, type Attribution } from "./attribution";
 
 /**
  * "Never lose a lead" plumbing shared by every public form.
@@ -59,27 +60,35 @@ export interface ContactLeadRecord {
  * Inserts into contact_leads. Returns the new id, or null when there is no database or the
  * insert failed — in both cases the lead has been written to the log instead.
  */
-export async function saveContactLead(record: ContactLeadRecord, ipHash: string): Promise<{ id: string | null; saved: boolean }> {
+export async function saveContactLead(record: ContactLeadRecord, ipHash: string, attribution: Attribution = {}): Promise<{ id: string | null; saved: boolean }> {
   if (serverEnv.pipelineInboundUrl && serverEnv.reportKey) after(() => copyLeadToTracker(record, serverEnv.pipelineInboundUrl, serverEnv.reportKey));
+  const logged = { ...record, ...attributionForLog(attribution) };
   if (!features.supabaseAdmin) {
-    logLeadLine(record.source_path, { ...record, reason: "no database configured" });
+    logLeadLine(record.source_path, { ...logged, reason: "no database configured" });
     return { id: null, saved: false };
   }
   try {
     const db = createAdminClient();
     const existing = record.email ? (await db.from("customers").select("id").ilike("email", record.email).maybeSingle()).data : null;
-    const { data, error } = await db
-      .from("contact_leads")
-      .insert({ ...record, reason: "project", customer_id: existing?.id ?? null, ip_hash: ipHash })
-      .select("id")
-      .single();
-    if (error) throw new Error(error.message);
+    const base = { ...record, reason: "project", customer_id: existing?.id ?? null, ip_hash: ipHash };
+    const insert = (row: Record<string, unknown>) => db.from("contact_leads").insert(row).select("id").single();
+    let { data, error } = await insert(hasAttribution(attribution) ? { ...base, attribution } : base);
+    // The `attribution` column comes from migration 20261203000100. On a database without it
+    // the insert above fails, so save again with the same facts written under the message:
+    // the lead still lands in Admin → Contact leads, and Admin reads the footer back.
+    if (error && hasAttribution(attribution)) ({ data, error } = await insert({ ...base, message: withAttributionFooter(record.message, attribution) }));
+    if (error || !data) throw new Error(error?.message ?? "no row returned");
     return { id: data.id as string, saved: true };
   } catch (error) {
     console.error(`[lead] DATABASE INSERT FAILED for ${record.source_path} — lead preserved in the log line below:`, error instanceof Error ? error.message : error);
-    logLeadLine(record.source_path, { ...record, reason: "database insert failed" });
+    logLeadLine(record.source_path, { ...logged, reason: "database insert failed" });
     return { id: null, saved: false };
   }
+}
+
+/** Attribution as it appears in a "[lead]" log line: a one-word-ish source plus the raw fields. */
+export function attributionForLog(attribution: Attribution) {
+  return hasAttribution(attribution) ? { lead_source: leadSource(attribution), attribution } : { lead_source: leadSource(attribution) };
 }
 
 /** Generic insert with the same log-on-failure guarantee, for tables other than contact_leads. */

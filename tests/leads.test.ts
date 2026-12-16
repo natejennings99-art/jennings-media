@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { contactSchema, contentPackageSchema, callSchema, creatorSchema, fieldErrorsOf, looksLikeBot } from "@/lib/leads/schemas";
-import { NEEDS, BUDGETS } from "@/lib/content/agency";
+import { NEEDS, BUDGETS, INQUIRY_SERVICES } from "@/lib/content/agency";
 import { countByStage, sinceDays } from "@/lib/leads/stats";
 
 test("contact form accepts a real inquiry and normalises the email", () => {
@@ -32,6 +32,18 @@ test("contact form: budget and message are optional, real estate is a need, 'Not
   assert.ok(contactSchema.safeParse({ ...base, budget: "Not sure yet" }).success);
   assert.ok(!contactSchema.safeParse({ ...base, email: "" }).success, "email still required");
   assert.ok(!contactSchema.safeParse({ ...base, need: "" }).success, "need still required");
+});
+
+test("contact form: a small photo budget fits and the ads service can be picked", () => {
+  const base = { name: "Ada Lovelace", email: "ada@example.com", need: NEEDS[0], services: [] };
+  assert.equal(BUDGETS[0], "Under $500");
+  assert.ok(contactSchema.safeParse({ ...base, budget: "Under $500" }).success, "a $175 photo buyer has a budget to pick");
+  assert.ok(contactSchema.safeParse({ ...base, budget: "$500–$2,500" }).success);
+  assert.ok(!contactSchema.safeParse({ ...base, budget: "Under $2,500" }).success, "the old overlapping range is gone");
+  assert.ok(INQUIRY_SERVICES.includes("Meta & Google Ads"));
+  const r = contactSchema.safeParse({ ...base, need: "Meta & Google Ads", services: ["Meta & Google Ads"], budget: "Under $500" });
+  assert.ok(r.success);
+  assert.deepEqual(r.data.services, ["Meta & Google Ads"]);
 });
 
 test("bot heuristics: honeypot or an instant submit", () => {

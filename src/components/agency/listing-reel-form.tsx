@@ -1,5 +1,8 @@
 "use client";
 
+import { FormFeedback } from "@/components/agency/form-feedback";
+import { AttributionFields } from "@/components/analytics/attribution";
+import { FormBackup } from "@/components/agency/form-backup";
 import { useActionState, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitListingReel } from "@/app/(marketing)/free-listing-reel/actions";
@@ -27,6 +30,7 @@ export function ListingReelForm() {
   if (state?.ok) {
     return (
       <div className="flex min-h-[28rem] flex-col justify-center" role="status">
+        <FormFeedback state={state} />
         <span className="grid size-20 animate-fade-up place-items-center rounded-full bg-accent-300 text-ink-950">
           <Check className="size-9" strokeWidth={2.5} />
         </span>
@@ -68,6 +72,7 @@ export function ListingReelForm() {
   return (
     <form action={action} className="space-y-12" noValidate>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <AttributionFields />
       <div aria-hidden className="absolute -left-[9999px]">
         <label>
           Leave empty <input name="website" tabIndex={-1} autoComplete="off" />
@@ -150,6 +155,8 @@ export function ListingReelForm() {
           <ArrowUpRight className="size-5" />
         </span>
       </button>
+      <FormFeedback state={state} />
+      <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />
     </form>
   );
 }

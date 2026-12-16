@@ -1,5 +1,6 @@
 "use client";
 
+import { attributionLines, attributionOf, leadSource } from "@/lib/leads/attribution";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, Mail, Phone } from "lucide-react";
@@ -120,6 +121,10 @@ export function CreatorsBoard({ applicants, focus, timezone }: { applicants: Cre
             )}
           </dl>
           {applicant.notes && <p className="mt-6 whitespace-pre-wrap rounded-xl bg-white/[0.03] p-4 text-[15px] leading-relaxed">{applicant.notes}</p>}
+          <p className="mt-3 text-[13px] text-mist-400" data-lead-came-from>
+            Came from: {leadSource(attributionOf({ attribution: applicant.attribution }))}
+            {attributionLines(attributionOf({ attribution: applicant.attribution })).length > 0 && ` (${attributionLines(attributionOf({ attribution: applicant.attribution })).join(", ")})`}
+          </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
             <Select value={status} onChange={(e) => setStatus(e.target.value as CreatorStatus)} className="h-10 text-sm">
               {CREATOR_STATUSES.map((k) => (

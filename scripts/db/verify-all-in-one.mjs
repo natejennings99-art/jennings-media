@@ -4,7 +4,7 @@
  *   1. it runs clean on an empty database,
  *   2. it runs clean a second time (safe to paste twice),
  *   3. it creates the same tables, columns, policies and functions as running
- *      the 7 migration files one by one,
+ *      the migration files one by one,
  *   4. seed.sql still loads on top of it.
  *
  *   node scripts/db/verify-all-in-one.mjs
@@ -53,7 +53,7 @@ const [sa, sb] = [await shape(a), await shape(b)];
 for (const k of Object.keys(sa)) {
   const missing = sb[k].filter((x) => !sa[k].includes(x));
   const extra = sa[k].filter((x) => !sb[k].includes(x));
-  ok(`same ${k} as the 7 files (${sb[k].length})`, !missing.length && !extra.length,
+  ok(`same ${k} as the separate files (${sb[k].length})`, !missing.length && !extra.length,
      `missing: ${missing.slice(0, 5).join("; ")} extra: ${extra.slice(0, 5).join("; ")}`);
 }
 console.log(fail ? `\n${fail} check(s) failed` : "\nAll checks passed");

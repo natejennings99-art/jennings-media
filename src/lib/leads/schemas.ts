@@ -9,6 +9,7 @@ import { BUDGETS, INQUIRY_SERVICES, NEEDS } from "@/lib/content/agency";
 import { AVAILABILITY_OPTIONS, DISCIPLINES } from "@/lib/content/creators";
 import { BEST_TIMES } from "@/lib/content/content-package";
 import { CALL_PAGES, CALL_TOPICS } from "@/lib/content/call";
+import { LEAD_OFFERS, LEAD_OFFER_KEYS, type LeadOffer } from "@/lib/content/lead-offers";
 
 export { AVAILABILITY_OPTIONS, DISCIPLINES, DISCIPLINE_LABELS, type Discipline } from "@/lib/content/creators";
 export { BEST_TIMES } from "@/lib/content/content-package";
@@ -110,6 +111,37 @@ export const callSchema = z.object({
   ...botFields,
 });
 export type CallInput = z.infer<typeof callSchema>;
+
+/* ------------------------------------------------- short offer request forms */
+
+/**
+ * /instagram-audit, /referral and the two bundle pages. A name, one way to reach them
+ * (phone or email) and the offer's own question; everything else is optional.
+ */
+export const offerSchema = z
+  .object({
+    offer: z.enum(LEAD_OFFER_KEYS),
+    name: clean(120).pipe(z.string().min(2, "Enter your name")),
+    business: optionalText(160),
+    phone: z.preprocess(
+      (v) => (v == null ? "" : v),
+      clean(30)
+        .refine((v) => v === "" || (phoneDigits(v) >= 10 && phoneDigits(v) <= 15), "Enter a valid phone number")
+        .transform((v) => v || null)
+    ),
+    email: optionalEmail,
+    detail: z.preprocess((v) => (v == null ? "" : v), clean(200)),
+    second: optionalText(200),
+    note: optionalText(1000),
+    ...botFields,
+  })
+  .superRefine((d, ctx) => {
+    const offer: LeadOffer = LEAD_OFFERS[d.offer];
+    if (!d.phone && !d.email) ctx.addIssue({ code: "custom", path: ["phone"], message: "Add a phone number or an email so we can reach you" });
+    if (d.detail.length < 2) ctx.addIssue({ code: "custom", path: ["detail"], message: offer.detail.error });
+    if (offer.second?.required && !d.second) ctx.addIssue({ code: "custom", path: ["second"], message: offer.second.required });
+  });
+export type OfferInput = z.infer<typeof offerSchema>;
 
 /** zod issues → { field: message } for the forms. */
 export function fieldErrorsOf(error: z.ZodError) {

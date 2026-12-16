@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: "Free Test Reel for DC & Miami Venues",
   description: "Rooftop bars, boutique hotels, yacht charters, lounges and spas in DC metro and Miami: get a free 15-second vertical reel of your space, delivered in 48 hours.",
   alternates: { canonical: "/test-reel" },
+  // A DC metro and Miami venue offer we send people to directly (homepage, DC page, DMs).
+  // It is off-market for a Tampa Bay agency in search, so: noindex, kept out of sitemap.xml
+  // (see noindex in site-pages.ts), links still followed. Not deleted: the offer is live.
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 
 export default function TestReelPage() {

@@ -102,7 +102,7 @@ export default async function RealEstatePage() {
                 Call or text {BRAND.phone}
               </a>
             </p>
-            <div className="flex animate-fade-up flex-wrap items-center gap-4 [animation-delay:850ms] lg:col-span-6 lg:justify-end">
+            <div data-hero-cta className="flex animate-fade-up flex-wrap items-center gap-4 [animation-delay:850ms] lg:col-span-6 lg:justify-end">
               <TransitionLink
                 href="/book"
                 data-cursor="cta"
@@ -300,9 +300,10 @@ export default async function RealEstatePage() {
       <section id="aerial" className="scroll-mt-32 pb-24 sm:pb-36" aria-labelledby="aerial-title">
         <div className="gutter mb-12">
           <SectionLabel index="05" className="mb-8">Drone & aerial</SectionLabel>
-          <SplitReveal as="h2" id="aerial-title" className="font-display text-section text-bone-50">
+          <SplitReveal as="h2" id="aerial-title" className="font-display text-[clamp(2rem,8.5vw,2.5rem)] text-bone-50 sm:text-section">
             The lot, the views,
             <br />
+            {/* 12 letters at the 40px phone minimum ran ~13px past a 375px screen; smaller on phones only. */}
             the <span className="text-accent-300">neighborhood.</span>
           </SplitReveal>
           <p className="mt-8 max-w-xl text-[16px] leading-relaxed text-mist-400">

@@ -4,6 +4,7 @@ import { features } from "@/lib/env";
 import { CONTENT_PACKAGE } from "@/lib/content/content-package";
 import { contentPackageSchema, fieldErrorsOf, looksLikeBot } from "./schemas";
 import { RATE_LIMIT_MESSAGE, adminLeadUrl, leadIp, notifyAfterResponse, overLimit, saveContactLead } from "./deliver";
+import { attributionLines, parseAttribution } from "./attribution";
 import type { ActionResult } from "@/lib/types";
 
 export type CallRequestResult = ActionResult<{ name: string; delivered?: boolean }>;
@@ -22,10 +23,12 @@ export async function submitCallRequest(raw: Record<string, unknown>): Promise<C
   const { ip, ipHash } = await leadIp();
   if (await overLimit("content-package", ip, ipHash, "contact_leads")) return { ok: false, error: RATE_LIMIT_MESSAGE };
 
+  const attribution = parseAttribution(raw);
   const message = [`${CONTENT_PACKAGE.name} (${CONTENT_PACKAGE.priceLabel}) — call request`, `Business: ${d.business}`, `Phone: ${d.phone}`, `Best time to call: ${d.best_time}`].join("\n");
   const { id, saved } = await saveContactLead(
     { name: d.name, company: d.business, email: d.email ?? "", phone: d.phone, need: CONTENT_PACKAGE.name, services: ["Content Production"], budget: CONTENT_PACKAGE.priceLabel, message, source_path: "/content-package" },
-    ipHash
+    ipHash,
+    attribution
   );
 
   notifyAfterResponse(
@@ -39,6 +42,7 @@ export async function submitCallRequest(raw: Record<string, unknown>): Promise<C
         email: d.email,
         packageName: CONTENT_PACKAGE.name,
         price: CONTENT_PACKAGE.priceLabel,
+        note: attributionLines(attribution).join("\n") || null,
         adminUrl: adminLeadUrl(id, `tel:${d.phone.replace(/[^\d+]/g, "")}`),
       }),
     { replyTo: d.email }

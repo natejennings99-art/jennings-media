@@ -3,6 +3,7 @@ import { adminNewLead, contactAutoReply } from "@/lib/email/templates";
 import { features } from "@/lib/env";
 import { contactSchema, fieldErrorsOf, looksLikeBot } from "./schemas";
 import { RATE_LIMIT_MESSAGE, adminLeadUrl, leadIp, notifyAfterResponse, overLimit, saveContactLead } from "./deliver";
+import { attributionLines, parseAttribution } from "./attribution";
 import type { ActionResult } from "@/lib/types";
 
 export type LeadResult = ActionResult<{ name: string; delivered?: boolean }>;
@@ -24,10 +25,12 @@ export async function submitContactLead(raw: Record<string, unknown>): Promise<L
   if (await overLimit("inquiry", ip, ipHash, "contact_leads")) return { ok: false, error: RATE_LIMIT_MESSAGE };
 
   const lines = [`Need: ${data.need}`, data.services.length ? `Services: ${data.services.join(", ")}` : null, data.budget ? `Budget: ${data.budget}` : null].filter(Boolean).join("\n");
-  const summary = data.message ? `${lines}\n\n${data.message}` : lines;
+  const attribution = parseAttribution(raw);
+  const summary = [data.message ? `${lines}\n\n${data.message}` : lines, attributionLines(attribution).join("\n")].filter(Boolean).join("\n\n");
   const { id, saved } = await saveContactLead(
     { name: data.name, company: data.company, email: data.email, phone: data.phone, need: data.need, services: data.services, budget: data.budget ?? null, message: data.message, source_path: "/contact" },
-    ipHash
+    ipHash,
+    attribution
   );
 
   notifyAfterResponse(

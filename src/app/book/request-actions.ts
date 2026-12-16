@@ -8,6 +8,8 @@ import { getSettings } from "@/lib/data/public";
 import { adminRecipients, brandOf, sendLogged } from "@/lib/notifications";
 import { adminNewLead } from "@/lib/email/templates";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { attributionLines, parseAttribution } from "@/lib/leads/attribution";
+import { attributionForLog } from "@/lib/leads/deliver";
 import type { ActionResult } from "@/lib/types";
 
 const schema = z.object({
@@ -41,14 +43,15 @@ export async function requestShoot(_: unknown, form: FormData): Promise<ActionRe
   const d = parsed.data;
   const first = d.name.split(" ")[0];
   if (d.website || (d.startedAt && Date.now() - d.startedAt < 3000)) return { ok: true, data: { name: first } };
+  const attribution = parseAttribution(Object.fromEntries(form));
   const ip = await clientIp();
   if (!rateLimit(`shoot:${ip}`, 5, 60 * 60 * 1000)) return { ok: false, error: "You've sent a few requests already — we'll be in touch soon." };
 
-  console.log(`[lead] ${JSON.stringify({ at: new Date().toISOString(), kind: "shoot_request", name: d.name, phone: d.phone, email: d.email, address: d.address, sqft: d.sqft, when: d.when, package: d.pkg, notes: d.notes })}`);
+  console.log(`[lead] ${JSON.stringify({ at: new Date().toISOString(), kind: "shoot_request", name: d.name, phone: d.phone, email: d.email, address: d.address, sqft: d.sqft, when: d.when, package: d.pkg, notes: d.notes, ...attributionForLog(attribution) })}`);
 
   if (features.email) {
     const settings = await getSettings();
-    const message = [`Shoot request${d.pkg ? ` (${d.pkg})` : ""}`, `Property: ${d.address}`, d.sqft ? `Home size: ${d.sqft} sq ft` : "", d.when ? `Preferred: ${d.when}` : "", d.notes ?? ""].filter(Boolean).join("\n");
+    const message = [`Shoot request${d.pkg ? ` (${d.pkg})` : ""}`, `Property: ${d.address}`, d.sqft ? `Home size: ${d.sqft} sq ft` : "", d.when ? `Preferred: ${d.when}` : "", d.notes ?? "", ...attributionLines(attribution)].filter(Boolean).join("\n");
     // No email given: the button calls the phone instead, and there is no reply-to.
     const adminUrl = d.email ? `mailto:${d.email}` : `tel:${d.phone.replace(/[^\d+]/g, "")}`;
     after(() =>
