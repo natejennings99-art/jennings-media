@@ -21,15 +21,15 @@
  * on the page itself (the page sets its own robots metadata too).
  */
 export type SitePage = { path: string; label: string; group: SiteGroup; top?: boolean; updated: string; noindex?: boolean };
-export type SiteGroup = "Start here" | "Real estate" | "Businesses" | "Free offers" | "Guides" | "Company";
+export type SiteGroup = "Start here" | "Real estate" | "Businesses" | "Guides" | "Company";
 
-export const SITE_GROUPS: SiteGroup[] = ["Start here", "Real estate", "Businesses", "Free offers", "Guides", "Company"];
+export const SITE_GROUPS: SiteGroup[] = ["Start here", "Real estate", "Businesses", "Guides", "Company"];
 
 export const SITE_PAGES: SitePage[] = [
   { path: "", label: "Home", group: "Start here", top: true, updated: "2026-11-16" },
   { path: "/work", label: "Our work", group: "Start here", top: true, updated: "2026-11-16" },
   { path: "/services", label: "Services", group: "Start here", top: true, updated: "2026-12-05" },
-  { path: "/book-a-call", label: "Book a free 15-minute call", group: "Start here", top: true, updated: "2026-11-14" },
+  { path: "/book-a-call", label: "Book a 15-minute call", group: "Start here", top: true, updated: "2026-11-14" },
   { path: "/contact", label: "Contact", group: "Start here", top: true, updated: "2026-11-16" },
 
   { path: "/real-estate", label: "Real estate photo and video", group: "Real estate", top: true, updated: "2026-12-05" },
@@ -49,10 +49,7 @@ export const SITE_PAGES: SitePage[] = [
   { path: "/short-form-video-tampa", label: "Short-form video in Tampa", group: "Businesses", updated: "2026-12-03" },
   { path: "/airbnb-photos-and-cleaning", label: "Airbnb photos plus turnover cleaning", group: "Businesses", updated: "2026-12-04" },
 
-  { path: "/free-listing-reel", label: "Free listing reel for agents", group: "Free offers", updated: "2026-12-03" },
-  { path: "/instagram-audit", label: "Free 5-point Instagram audit", group: "Free offers", updated: "2026-12-04" },
-  { path: "/test-reel", label: "Free test reel", group: "Free offers", updated: "2026-12-03", noindex: true },
-  { path: "/referral", label: "Refer a business", group: "Free offers", updated: "2026-12-04" },
+  { path: "/referral", label: "Refer a business", group: "Company", updated: "2026-12-04" },
 
   { path: "/real-estate-photography-cost-tampa", label: "What real estate photography costs in Tampa", group: "Guides", top: true, updated: "2026-11-16" },
   { path: "/how-to-prepare-home-for-real-estate-photos-tampa", label: "How to get a home ready for photos", group: "Guides", updated: "2026-11-16" },

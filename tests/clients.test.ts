@@ -7,10 +7,10 @@ import { REAL_ESTATE_PATH, RE_BOOK_CTA } from "@/lib/content/real-estate-cta";
 const RE_PAGES = ["real-estate", "pricing", "locations/[city]", "listing-video-tampa", "drone-real-estate-tampa", "real-estate-photography-cost-tampa", "luxury-presence-alternative", "matterport-3d-tour-tampa", "how-to-prepare-home-for-real-estate-photos-tampa", "twilight-real-estate-photography-tampa"];
 const src = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
-test("real estate end-of-page button books a shoot at /book, with the free reel as the second link", () => {
+test("real estate end-of-page button books a shoot at /book, with packages and prices as the second link", () => {
   assert.equal(RE_BOOK_CTA.href, "/book");
   assert.equal(RE_BOOK_CTA.label, "Book a shoot");
-  assert.equal(RE_BOOK_CTA.secondary.href, "/free-listing-reel");
+  assert.equal(RE_BOOK_CTA.secondary.href, "/pricing");
   for (const p of RE_PAGES) assert.match(src(`src/app/(marketing)/${p}/page.tsx`), /<FinalCta [^>]*\{\.\.\.RE_BOOK_CTA\}/, `${p} passes the /book button`);
   // Other pages keep the default /contact button.
   assert.doesNotMatch(src("src/app/(marketing)/page.tsx"), /RE_BOOK_CTA/);

@@ -4,7 +4,7 @@ import { showPlaceholders } from "@/lib/content/offers";
 import { cn } from "@/lib/utils";
 
 /**
- * "Pick a time yourself" button for the free 15-minute call. The link is NEXT_PUBLIC_BOOKING_URL
+ * "Pick a time yourself" button for the 15-minute call. The link is NEXT_PUBLIC_BOOKING_URL
  * (a Google Calendar appointment page or Calendly). Until it is set, the live site shows nothing
  * here and the call-back form does the job; while working on the site a dashed note says what to add.
  */

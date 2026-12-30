@@ -28,7 +28,7 @@ export default function IndustriesPage() {
       >
         We make photos, video and social content for local businesses. Choose yours to see what you get, or{" "}
         <TransitionLink href={CALL.path} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-          book a free 15-minute call
+          book a 15-minute call
         </TransitionLink>
         .
       </PageIntro>
@@ -58,9 +58,9 @@ export default function IndustriesPage() {
             <TransitionLink href="/content-package" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
               monthly content package
             </TransitionLink>
-            . Want to know how your Instagram looks to a new customer first? Ask for a{" "}
-            <TransitionLink href="/instagram-audit" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-              free 5-point Instagram audit
+            . Not sure where to start?{" "}
+            <TransitionLink href="/book-a-call" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
+              Book a 15-minute call
             </TransitionLink>
             .
           </p>

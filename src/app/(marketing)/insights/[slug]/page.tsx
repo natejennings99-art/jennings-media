@@ -100,7 +100,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
           </p>
         </TransitionLink>
       )}
-      <FinalCta secondary={a.category === "Real Estate" ? { href: "/free-listing-reel", label: "Agents: claim a free listing reel" } : undefined} />
+      <FinalCta secondary={a.category === "Real Estate" ? { href: "/pricing", label: "See listing packages and prices" } : undefined} />
     </article>
   );
 }

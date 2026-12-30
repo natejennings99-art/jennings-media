@@ -19,7 +19,7 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
             <ArrowUpRight className="size-[0.8em] text-accent-300 transition-transform duration-500 group-hover:rotate-45" strokeWidth={2.2} />
           </TransitionLink>
           <TransitionLink href={BRAND.callHref} className="group mt-6 flex w-fit items-center gap-1.5 text-lg text-bone-50 underline underline-offset-4 hover:text-accent-300">
-            Or book a free 15-minute call
+            Or book a 15-minute call
             <ArrowUpRight className="size-4" />
           </TransitionLink>
           {email && (
@@ -71,8 +71,8 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
               <RollText>Real estate photo & video</RollText>
               <ArrowUpRight className="size-3.5" />
             </TransitionLink>
-            <TransitionLink href="/free-listing-reel" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
-              <RollText>Free listing reel for agents</RollText>
+            <TransitionLink href="/pricing" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
+              <RollText>Real estate packages</RollText>
               <ArrowUpRight className="size-3.5" />
             </TransitionLink>
             <TransitionLink href="/industries" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
@@ -107,8 +107,8 @@ export function SiteFooter({ email, socials }: { email: string | null; socials: 
               <RollText>Monthly content package</RollText>
               <ArrowUpRight className="size-3.5" />
             </TransitionLink>
-            <TransitionLink href="/instagram-audit" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
-              <RollText>Free Instagram audit</RollText>
+            <TransitionLink href="/book-a-call" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">
+              <RollText>Book a 15-minute call</RollText>
               <ArrowUpRight className="size-3.5" />
             </TransitionLink>
             <TransitionLink href="/referral" className="group mt-3 flex items-center gap-1.5 text-[15px] text-mist-300 hover:text-bone-50">

@@ -235,8 +235,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[ci
           ))}
           {fl && (
             <>
-              <TransitionLink href="/free-listing-reel" className="group inline-flex h-11 items-center gap-2 rounded-full border border-accent-300/50 px-5 text-[14px] text-accent-300 hover:border-accent-300">
-                Agents: free listing reel
+              <TransitionLink href="/pricing" className="group inline-flex h-11 items-center gap-2 rounded-full border border-accent-300/50 px-5 text-[14px] text-accent-300 hover:border-accent-300">
+                Listing packages from $250
                 <ArrowUpRight className="size-4" />
               </TransitionLink>
               <TransitionLink href="/content-package" className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-[14px] text-bone-50 hover:border-accent-300">

@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/portfolio", destination: "/work", permanent: true },
+      // Dec 29 2026, Nate: no free offers. The old offer pages now go to paid work. Temporary so
+      // a page can come back; the page files are still in the repo.
+      { source: "/free-listing-reel", destination: "/pricing", permanent: false },
+      { source: "/instagram-audit", destination: "/book-a-call", permanent: false },
+      { source: "/test-reel", destination: "/book-a-call", permanent: false },
       // "Creators wanted" links in hiring posts can use either name; the page is /join.
       { source: "/creators", destination: "/join", permanent: false },
       { source: "/creators-wanted", destination: "/join", permanent: false },

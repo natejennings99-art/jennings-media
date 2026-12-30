@@ -4,8 +4,8 @@ import { BRAND } from "@/lib/brand";
 import { TransitionLink } from "@/components/experience/transition";
 
 /**
- * /links — the one link for the Instagram bio. Three big buttons (book a call, the free
- * listing reel, the portfolio), then a few smaller ones and one-tap call and text.
+ * /links — the one link for the Instagram bio. Three big buttons (book a call, the
+ * real estate packages, the portfolio), then a few smaller ones and one-tap call and text.
  *
  * Put this in the bio so leads are tagged as coming from Instagram:
  *   https://jennings-media.com/links?utm_source=instagram&utm_medium=social&utm_campaign=bio
@@ -16,20 +16,18 @@ import { TransitionLink } from "@/components/experience/transition";
  */
 export const metadata: Metadata = {
   title: "Links",
-  description: `${BRAND.name}: book a free call, get a free listing reel, or see the work.`,
+  description: `${BRAND.name}: book a call, see real estate packages, or see the work.`,
   alternates: { canonical: "/links" },
   robots: { index: false, follow: true },
 };
 
 const MAIN_LINKS = [
-  { href: BRAND.callHref, label: "Book a free call", note: "15 minutes with Nate. No pressure." },
-  { href: "/free-listing-reel", label: "Free listing reel", note: "Tampa Bay agents: a free 30-second reel of your next listing." },
+  { href: BRAND.callHref, label: "Book a call", note: "15 minutes with Nate. No pressure." },
+  { href: "/pricing", label: "Real estate packages", note: "Tampa Bay agents: photos, drone and film, from $250." },
   { href: "/work", label: "See our work", note: "Listing films, events and brand videos." },
 ] as const;
 
 const MORE_LINKS = [
-  { href: "/instagram-audit", label: "Free 5-point Instagram audit" },
-  { href: "/pricing", label: "Real estate prices" },
   { href: "/content-package", label: "Monthly content for local businesses" },
   { href: "/events", label: "Event photo and video" },
   { href: "/referral", label: "Refer a business" },

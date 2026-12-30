@@ -185,7 +185,7 @@ test("83b: the DC page leads with reasons to book, its own work and DC-only link
   assert.ok((dc.highlights ?? []).length >= 5);
   assert.ok(dc.faqs.length >= 6);
   assert.ok(dc.work.length >= 3);
-  assert.deepEqual((dc.links ?? []).map((l) => l.href), ["/work", "/events", "/test-reel"]);
+  assert.deepEqual((dc.links ?? []).map((l) => l.href), ["/work", "/events", "/book-a-call"]);
   assert.doesNotMatch(JSON.stringify(dc.links), /free-listing-reel/, "the Tampa-only reel offer is not pushed on DC");
   const page = src("src/app/(marketing)/locations/[city]/page.tsx");
   assert.ok(page.indexOf("{local.length > 0 && workSection}") < page.indexOf("loc-services-title"), "local work sits above the price list");
@@ -367,7 +367,7 @@ test("66: /links has three big links for the Instagram bio and stays out of Goog
   const main = /const MAIN_LINKS = \[([\s\S]*?)\] as const/.exec(page)![1];
   assert.equal((main.match(/href:/g) ?? []).length, 3);
   assert.match(main, /BRAND\.callHref/);
-  assert.match(main, /"\/free-listing-reel"/);
+  assert.match(main, /"\/pricing"/);
   assert.match(main, /"\/work"/);
   assert.match(page, /robots: \{ index: false, follow: true \}/);
   assert.match(page, /BRAND\.phoneHref/);
@@ -414,7 +414,16 @@ test("Dec 5: sitemap.xml has real lastmod dates and leaves noindex pages out", a
   assert.doesNotMatch(sitemap, /new Date\(\)/, "no 'modified right now' lastmod");
   assert.match(sitemap, /filter\(\(p\) => !p\.noindex\)/);
   for (const p of SITE_PAGES) assert.match(p.updated, /^20\d\d-\d\d-\d\d$/, `${p.path || "/"} has an updated date`);
-  const reel = SITE_PAGES.find((p) => p.path === "/test-reel");
-  assert.ok(reel?.noindex, "/test-reel is flagged noindex");
+  assert.ok(!SITE_PAGES.some((p) => p.path === "/test-reel"), "/test-reel is off the site list");
   assert.match(src("src/app/(marketing)/test-reel/page.tsx"), /robots: \{ index: false/);
+});
+
+test("Dec 29: no free offers. The three old offer pages redirect and nothing links to them", async () => {
+  const cfg = src("next.config.ts");
+  for (const p of ["free-listing-reel", "instagram-audit", "test-reel"]) assert.match(cfg, new RegExp(`source: "/${p}", destination: "/(pricing|book-a-call)"`), p);
+  const { SITE_PAGES } = await import("@/lib/content/site-pages");
+  for (const p of SITE_PAGES) assert.doesNotMatch(p.path + p.label, /free/i, p.path);
+  for (const f of ["src/components/agency/hero.tsx", "src/components/marketing/site-footer.tsx", "src/components/marketing/site-header.tsx", "src/app/(marketing)/links/page.tsx", "src/app/(marketing)/real-estate/page.tsx", "src/app/llms.txt/route.ts"]) {
+    assert.doesNotMatch(src(f), /free-listing-reel|instagram-audit|\/test-reel|first reel free|free call/i, f);
+  }
 });

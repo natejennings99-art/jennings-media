@@ -10,8 +10,8 @@ import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 import { findPlan } from "@/lib/content/plans";
 
 export const metadata: Metadata = {
-  title: "Book a Free 15-Minute Call",
-  description: `Book a free 15-minute call with ${BRAND.name}. Tell us what you need: photo, video or social content. Nate calls you back within one business day.`,
+  title: "Book a 15-Minute Call",
+  description: `Book a 15-minute call with ${BRAND.name}. Tell us what you need: photo, video or social content. Nate calls you back within one business day.`,
   alternates: { canonical: CALL.path },
 };
 
@@ -23,7 +23,7 @@ export default async function BookACallPage({ searchParams }: PageProps<"/book-a
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Book a call", path: CALL.path }])} />
       <PageIntro
-        label="Free 15-minute call"
+        label="15-minute call"
         title={
           <>
             Book a

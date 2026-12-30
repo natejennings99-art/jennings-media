@@ -73,7 +73,7 @@ export default function PackagesPage() {
         />
       </Section>
 
-      <FormSection index="03" label="Book a call" title="Not sure which one?" asideTitle="Free call" asideBody="15 minutes. Tell us about your business and we will say which package fits, or if none does.">
+      <FormSection index="03" label="Book a call" title="Not sure which one?" asideTitle="Quick call" asideBody="15 minutes. Tell us about your business and we will say which package fits, or if none does.">
         <CallForm page={PATH} />
       </FormSection>
     </>

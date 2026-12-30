@@ -1,5 +1,5 @@
 /**
- * "Book a call" — the free 15-minute call. One form, used on /book-a-call and at the
+ * "Book a call" — the 15-minute call. One form, used on /book-a-call and at the
  * bottom of every industry page. Plain constants so the form and the server share them.
  */
 import { INDUSTRY_PAGES } from "./industries";
@@ -16,7 +16,7 @@ export const CALL_LANDING_PAGES = ["/media-buying-tampa", "/short-form-video-tam
 export const CALL_PAGES = ["/book-a-call", "/start", ...INDUSTRY_PAGES.map((i) => `/industries/${i.slug}`), ...EVENT_AREA_PAGES.map((a) => `/events/${a.slug}`), ...CALL_LANDING_PAGES] as [string, ...string[]];
 
 export const CALL = {
-  name: "Free 15-minute call",
+  name: "15-minute call",
   path: "/book-a-call",
   steps: [
     { title: "Send the form", body: "Name, phone and a good time. It takes about a minute." },

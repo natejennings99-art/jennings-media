@@ -85,7 +85,7 @@ export default async function AboutPage() {
             </TransitionLink>
             , or{" "}
             <TransitionLink href={BRAND.callHref} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-              book a free 15-minute call
+              book a 15-minute call
             </TransitionLink>
             .
           </p>

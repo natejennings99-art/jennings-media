@@ -24,7 +24,7 @@ export function MobileCta() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     // A page can mark its own hero buttons with data-hero-cta. While they are on screen the bar
-    // stays down: on /real-estate at 375px it sat on top of "Tampa Bay agents: first reel free"
+    // stays down: on /real-estate at 375px it sat on top of "Listing packages from $250"
     // and repeated the "Book a shoot" button right above it.
     let heroOnScreen = false;
     const onScroll = () => {

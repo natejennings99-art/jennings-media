@@ -15,7 +15,7 @@ import { TransitionLink } from "@/components/experience/transition";
  */
 export const metadata: Metadata = {
   title: "All Pages",
-  description: `Every page on the ${BRAND.name} website in one plain list: services, real estate media, events, free offers, guides, cities we cover and our work.`,
+  description: `Every page on the ${BRAND.name} website in one plain list: services, real estate media, events, guides, cities we cover and our work.`,
   alternates: { canonical: "/site-map" },
 };
 
@@ -42,7 +42,7 @@ export default async function SiteMapPage() {
       <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-mist-300">
         Everything on this site in one list. Not sure where to start?{" "}
         <TransitionLink href={BRAND.callHref} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-          Book a free 15-minute call
+          Book a 15-minute call
         </TransitionLink>{" "}
         or call{" "}
         <a href={BRAND.phoneHref} className="whitespace-nowrap text-bone-50 underline underline-offset-4 hover:text-accent-300">

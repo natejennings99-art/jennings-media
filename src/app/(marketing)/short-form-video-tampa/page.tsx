@@ -22,7 +22,7 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/components/seo/json-ld";
  */
 const PATH = "/short-form-video-tampa";
 const TITLE = "Short-Form Video Content Creation in Tampa";
-const DESCRIPTION = "Short vertical videos for Instagram Reels, TikTok and YouTube Shorts, filmed and edited in Tampa Bay. See real examples and prices. Book a free 15-minute call.";
+const DESCRIPTION = "Short vertical videos for Instagram Reels, TikTok and YouTube Shorts, filmed and edited in Tampa Bay. See real examples and prices. Book a 15-minute call.";
 
 export const revalidate = 300;
 
@@ -82,7 +82,6 @@ export default async function ShortFormVideoTampaPage() {
     ["Local business, every month", `${CONTENT_PACKAGE.name}: one shoot a month, four short vertical videos and edited photos`, CONTENT_PACKAGE.priceLabel],
     ...(reel ? [["One listing", `${reel.name}: ${reel.tagline}`, `From ${formatMoney(startingPrice(reel))}`]] : []),
     ...(brandFilm ? [["One big story", `${brandFilm.name}: ${brandFilm.features.join(", ").toLowerCase()}`, `${formatPlanPrice(brandFilm)} one time`]] : []),
-    ["Agents trying us out", "A free 30-second vertical reel of your next listing", "Free, one per agent"],
   ];
 
   return (
@@ -136,15 +135,11 @@ export default async function ShortFormVideoTampaPage() {
         <Steps steps={DAY} />
       </Section>
 
-      <Section index="05" label="Prices" title="Four ways to get short-form video." id="ways-title">
+      <Section index="05" label="Prices" title="Three ways to get short-form video." id="ways-title">
         <PlainTable head={["Best for", "What you get", "Price"]} rows={ways} minWidth={640} caption="Ways to buy short-form video" />
         <p className="mt-6 max-w-[62ch] text-[15px] leading-relaxed text-mist-400">
           <TransitionLink href="/content-package" className={textLink}>
             See the monthly content package
-          </TransitionLink>
-          {" · "}
-          <TransitionLink href="/free-listing-reel" className={textLink}>
-            Agents: get the free listing reel
           </TransitionLink>
           {" · "}
           <TransitionLink href="/pricing" className={textLink}>

@@ -80,7 +80,7 @@ export const REALTOR_BUNDLE = {
 
 /** /instagram-audit: the five things we look at, in the order a new visitor meets them. */
 export const INSTAGRAM_AUDIT = {
-  path: "/instagram-audit",
+  path: "/book-a-call",
   title: "Free 5-Point Instagram Audit for Tampa Businesses",
   description: "Send your Instagram handle and get five plain notes back: your bio, your link, your grid, your Reels and how people contact you. Free. No login needed.",
   points: [
@@ -119,7 +119,7 @@ export const REFERRAL = {
   who: ["Real estate agents and teams with listings to shoot", "Restaurants, bars and cafes", "Gyms and fitness studios", "Salons, barbershops and spas", "Airbnb and vacation rental hosts", "Anyone planning a company or community event"],
   faqs: [
     { q: "Who can I refer?", a: "Any business or agent around Tampa, St. Petersburg and Clearwater, or in the Washington, DC area, who needs photos, video or social content." },
-    { q: "Do they have to buy anything?", a: "No. A referral starts with a free 15-minute call. If we are not a fit for them, we say so." },
+    { q: "Do they have to buy anything?", a: "No. A referral starts with a 15-minute call. If we are not a fit for them, we say so." },
     { q: "Will you tell them I sent them?", a: "Yes, unless you ask us not to. People are more comfortable taking a call when they know who it came from." },
     { q: "What do you do with their details?", a: "We use them once, to get in touch about their photos or video. We do not add them to a mailing list or pass them on." },
   ],

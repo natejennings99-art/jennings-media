@@ -135,8 +135,8 @@ export default async function DroneRealEstateTampaPage() {
                 <ArrowUpRight className="size-4" />
               </span>
             </TransitionLink>
-            <TransitionLink href="/free-listing-reel" className="group inline-flex h-14 items-center gap-2 px-3 text-[14px] font-semibold tracking-[0.04em] text-accent-300 uppercase">
-              <span className="border-b border-current pb-1">Tampa Bay agents: first reel free</span>
+            <TransitionLink href="/pricing" className="group inline-flex h-14 items-center gap-2 px-3 text-[14px] font-semibold tracking-[0.04em] text-accent-300 uppercase">
+              <span className="border-b border-current pb-1">Listing packages from $250</span>
               <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
             </TransitionLink>
           </div>

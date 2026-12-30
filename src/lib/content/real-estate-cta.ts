@@ -5,5 +5,5 @@ export const REAL_ESTATE_PATH = /^\/(real-estate|pricing|drone-real-estate-tampa
 export const RE_BOOK_CTA = {
   href: "/book",
   label: "Book a shoot",
-  secondary: { href: "/free-listing-reel", label: "Or get your first listing reel free" },
+  secondary: { href: "/pricing", label: "See packages and prices" },
 } as const;

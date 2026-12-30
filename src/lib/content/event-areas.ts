@@ -45,7 +45,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
     slug: "westchase",
     name: "Westchase",
     seoTitle: "Westchase Event Photographer & Video",
-    description: "Event photography and video in Westchase, FL: golf outings, neighborhood nights, shop openings and company gatherings. Recap the same week. Book a free call.",
+    description: "Event photography and video in Westchase, FL: golf outings, neighborhood nights, shop openings and company gatherings. Recap the same week. Book a call.",
     label: "Event photography · Westchase, FL",
     h1: ["Event photography", "in Westchase."],
     intro:
@@ -72,7 +72,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
       { q: "Do you photograph golf outings in Westchase?", a: "Yes. We cover the start, the foursomes on the course, contests and the awards. Tell us the format and the number of players on the call and we will plan the route." },
       { q: "Can you fly a drone at a Westchase event?", a: "Sometimes. Westchase is close to Tampa International Airport, so we check each address first and tell you up front if it cannot be flown. We also never fly over a crowd." },
       { q: "How fast do we get photos and video?", a: "We send a short recap video and vertical highlights the same week, with the edited photo gallery." },
-      { q: "What does event coverage cost?", a: "It depends on the hours and whether you want photo, video or both. We give you one clear price on a free 15-minute call, before you commit to anything." },
+      { q: "What does event coverage cost?", a: "It depends on the hours and whether you want photo, video or both. We give you one clear price on a 15-minute call, before you commit to anything." },
     ],
     photos: [p("2-silos-garden", "Outdoor evening crowd at a Right Fit Realty client event"), p("right-fit-table", "Welcome table at a Right Fit Realty client event"), p("epg-family", "Families at an Elevate Property Group team night")],
     photosCaption: "From client events we shot for Right Fit Realty and Elevate Property Group. These were not in Westchase; they show how we cover an outdoor evening and a family crowd.",
@@ -82,7 +82,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
     slug: "brandon",
     name: "Brandon",
     seoTitle: "Brandon, FL Event Photographer & Video",
-    description: "Event photography and video in Brandon, FL: banquets, fundraisers, business expos, quinceañeras and team outings. Recap video the same week. Book a free call.",
+    description: "Event photography and video in Brandon, FL: banquets, fundraisers, business expos, quinceañeras and team outings. Recap video the same week. Book a call.",
     label: "Event photography · Brandon, FL",
     h1: ["Event photography", "in Brandon."],
     intro:
@@ -111,7 +111,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
       { q: "Can you photograph a quinceañera or a milestone birthday?", a: "Yes. We cover the entrance, the family photos, the dances and the details, and we can set up a simple portrait corner for guests." },
       { q: "Can sponsors get their own photos?", a: "Yes. Tell us who the sponsors are and we will photograph their signs, their tables and their people, and put those photos in a separate folder for you to send." },
       { q: "Do you bring lighting?", a: "Yes. Indoor halls are usually dark or lit in color, so we bring small lights for speeches, group photos and portraits." },
-      { q: "What does it cost?", a: "It depends on the hours and whether you want photo, video or both. You get one clear price on a free 15-minute call." },
+      { q: "What does it cost?", a: "It depends on the hours and whether you want photo, video or both. You get one clear price on a 15-minute call." },
     ],
     photos: [p("epg-group-1", "Team at a step-and-repeat wall, Elevate Property Group", 1457), p("epg-suite-bar", "Suite bar at an Elevate Property Group team night"), p("2-silos-stage", "Stage at a Right Fit Realty client event")],
     photosCaption: "From client events we shot for Elevate Property Group and Right Fit Realty. These were not in Brandon; they show a step-and-repeat wall, an indoor party and a stage.",
@@ -121,7 +121,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
     slug: "town-n-country",
     name: "Town 'n' Country",
     seoTitle: "Town 'n' Country Event Photographer",
-    description: "Event photography and video in Town 'n' Country, Tampa: hotel meetings near the airport, Rocky Point waterfront parties, family celebrations. Book a free call.",
+    description: "Event photography and video in Town 'n' Country, Tampa: hotel meetings near the airport, Rocky Point waterfront parties, family celebrations. Book a call.",
     label: "Event photography · Town 'n' Country, Tampa",
     h1: ["Event photography", "in Town 'n' Country."],
     intro:
@@ -149,7 +149,7 @@ export const EVENT_AREA_PAGES: EventArea[] = [
       { q: "Can you fly a drone in Town 'n' Country?", a: "Usually not. The area is beside Tampa International Airport, where drone flights are tightly limited. We check every address, and most events here are filmed from the ground." },
       { q: "Can you time photos for the sunset on Rocky Point?", a: "Yes. Tell us the date and we look up the sunset time, then plan group and couple photos for the twenty minutes before it." },
       { q: "Do you photograph family parties?", a: "Yes. Quinceañeras, birthdays, showers and anniversaries. We take the family photos first, then cover the party." },
-      { q: "What does it cost?", a: "It depends on the hours and whether you want photo, video or both. You get one clear price on a free 15-minute call." },
+      { q: "What does it cost?", a: "It depends on the hours and whether you want photo, video or both. You get one clear price on a 15-minute call." },
     ],
     photos: [p("suite-sunset", "Party at sunset, Elevate Property Group team night"), p("epg-ballpark-portrait", "Guest portrait at an Elevate Property Group team night"), p("2-silos-taproom", "Indoor crowd at a Right Fit Realty client event")],
     photosCaption: "From client events we shot for Elevate Property Group and Right Fit Realty. These were not in Town 'n' Country; they show sunset light, a guest portrait and an indoor crowd.",
@@ -161,7 +161,7 @@ export const findEventArea = (slug: string) => EVENT_AREA_PAGES.find((a) => a.sl
 
 /** What every event booking includes, in plain words. Mirrors EVENT_OFFERS on /events. */
 export const EVENT_AREA_STEPS = [
-  { title: "Book a call", body: "A free 15-minute call. Tell us the date, the place and what you want to remember." },
+  { title: "Book a call", body: "A 15-minute call. Tell us the date, the place and what you want to remember." },
   { title: "We plan it with you", body: "A simple shot list and a schedule, checked with your venue." },
   { title: "We shoot the event", body: "Photo, video or both. A small crew that stays out of the way." },
   { title: "You get it the same week", body: "A recap video, vertical highlights and the edited photo gallery." },

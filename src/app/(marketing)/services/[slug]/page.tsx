@@ -53,7 +53,7 @@ const GUIDES: Record<string, { href: string; label: string }[]> = {
   "lead-generation": [{ href: "/media-buying-tampa", label: "Media buying in Tampa, explained" }],
   "social-media": [
     { href: "/short-form-video-tampa", label: "Short-form video in Tampa" },
-    { href: "/instagram-audit", label: "Free 5-point Instagram audit" },
+    { href: "/content-package", label: "Monthly content package" },
   ],
   "content-production": [{ href: "/short-form-video-tampa", label: "Short-form video in Tampa" }],
 };

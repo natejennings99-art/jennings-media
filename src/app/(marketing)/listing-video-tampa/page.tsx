@@ -279,7 +279,7 @@ export default async function ListingVideoTampaPage() {
         </div>
         <p className="mt-10 max-w-[62ch] text-[16px] leading-relaxed text-mist-300">
           New to us?{" "}
-          <TransitionLink href="/free-listing-reel" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">Tampa Bay agents can claim a first reel free</TransitionLink>.
+          <TransitionLink href="/pricing" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">Listing packages start at $250</TransitionLink>.
         </p>
       </section>
 

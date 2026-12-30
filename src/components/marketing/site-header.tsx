@@ -128,7 +128,7 @@ export function SiteHeader({ email, socials }: { email: string | null; socials: 
             {cta.label} <ArrowUpRight className="size-5" />
           </TransitionLink>
           <TransitionLink href={BRAND.callHref} onClick={close} tabIndex={open ? 0 : -1} className="mt-3 flex h-13 items-center justify-between rounded-full border border-white/20 px-7 text-[14px] font-semibold tracking-wide text-bone-50 uppercase">
-            Book a free call <ArrowUpRight className="size-5" />
+            Book a call <ArrowUpRight className="size-5" />
           </TransitionLink>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist-400">
             {email && <a href={`mailto:${email}`}>{email}</a>}

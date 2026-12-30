@@ -300,7 +300,7 @@ export const LOCATIONS: Location[] = [
     links: [
       { href: "/work", label: "See all DC work" },
       { href: "/events", label: "DC event photo & video" },
-      { href: "/test-reel", label: "DC venues: free test reel" },
+      { href: "/book-a-call", label: "Book a 15-minute call" },
     ],
     headline: "DC real estate photography & listing video.",
     intro: "We've been filming and photographing listings across Washington, D.C., Northern Virginia and Maryland since 2024, from Great Falls estates to rowhouses and penthouses in the District. Most of the films on this site were shot here. We also make content for DMV brands and events.",

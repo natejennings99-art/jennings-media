@@ -77,7 +77,7 @@ export function ContentPackages({ index }: { index?: string }) {
       <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-mist-400">
         Not sure which one fits?{" "}
         <TransitionLink href={CALL.path} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-          Book a free 15-minute call
+          Book a 15-minute call
         </TransitionLink>{" "}
         and we&rsquo;ll help you pick. Ads, if you ever want them, are separate.
       </p>

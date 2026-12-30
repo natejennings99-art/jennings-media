@@ -20,7 +20,7 @@ import { BookingLink } from "@/components/agency/booking-link";
  */
 export const metadata: Metadata = {
   title: `Photos + Short Videos for Local Businesses, ${CONTENT_PACKAGE.priceLabel.replace("/month", "/mo")}`,
-  description: `${CONTENT_PACKAGE.headline} ${CONTENT_PACKAGE.sub} Free 15-minute call.`,
+  description: `${CONTENT_PACKAGE.headline} ${CONTENT_PACKAGE.sub} 15-minute call.`,
   alternates: { canonical: "/start" },
   robots: { index: false, follow: true },
 };
@@ -43,7 +43,7 @@ export default function StartPage() {
         }
         aside={
           <a href="#book" className="group inline-flex h-15 items-center gap-3 rounded-full bg-accent-300 pr-2 pl-7 text-[14px] font-semibold tracking-[0.04em] text-ink-950 uppercase transition-colors hover:bg-bone-50">
-            Book a free call
+            Book a call
             <span className="grid size-11 place-items-center rounded-full bg-ink-950 text-bone-50 transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight className="size-5" />
             </span>
@@ -109,7 +109,7 @@ export default function StartPage() {
       <section id="book" className="gutter grid scroll-mt-28 gap-14 pb-32 lg:grid-cols-12" aria-labelledby="book-title">
         <div className="lg:col-span-7">
           <SectionLabel index="03" className="mb-6">
-            Free 15-minute call
+            15-minute call
           </SectionLabel>
           <h2 id="book-title" className="mb-10 font-display text-[clamp(2rem,4vw,3.5rem)] text-bone-50">
             Tell us how to reach you.

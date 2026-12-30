@@ -19,7 +19,7 @@ export const env = {
   googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
   googleAdsBookingLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_BOOKING_LABEL || "",
   /**
-   * Self-serve booking page for the free 15-minute call (Google Calendar appointment schedule or
+   * Self-serve booking page for the 15-minute call (Google Calendar appointment schedule or
    * Calendly), e.g. https://calendar.app.google/… or https://calendly.com/…/15min. Empty = not set
    * up yet: the "Pick a time" button is hidden and the call-back form does the job alone.
    */

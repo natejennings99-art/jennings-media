@@ -144,7 +144,7 @@ export function CallForm({ page = CALL.path, businessPlaceholder = "Restaurant, 
             <ArrowUpRight className="size-5" />
           </span>
         </button>
-        <p className="mt-4 text-[13px] leading-relaxed text-mist-500">Free. 15 minutes. No pressure to buy anything.</p>
+        <p className="mt-4 text-[13px] leading-relaxed text-mist-500">15 minutes. No pressure to buy anything.</p>
       </div>
       <FormFeedback state={state} />
       <FormBackup failed={Boolean(state && !state.ok && !state.fieldErrors)} />

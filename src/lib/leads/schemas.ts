@@ -97,7 +97,7 @@ export type ContentPackageInput = z.infer<typeof contentPackageSchema>;
 
 /* ------------------------------------------------------------ /book-a-call */
 
-/** The free 15-minute call. Phone is the only contact detail we need; the rest helps Nate prepare. */
+/** The 15-minute call. Phone is the only contact detail we need; the rest helps Nate prepare. */
 export const callSchema = z.object({
   name: clean(120).pipe(z.string().min(2, "Enter your name")),
   business: optionalText(160),

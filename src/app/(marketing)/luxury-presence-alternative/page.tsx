@@ -139,9 +139,8 @@ export default async function LuxuryPresenceAlternativePage() {
           </div>
           <p className="mt-6 max-w-[62ch] text-[15px] leading-relaxed text-mist-300">
             Prices scale with home size. Photos are delivered the next morning; films and reels in about 48 hours.{" "}
-            <TransitionLink href="/pricing" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">See the full price list</TransitionLink>,{" "}
-            <TransitionLink href="/real-estate" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">see real estate work</TransitionLink> or{" "}
-            <TransitionLink href="/free-listing-reel" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">get your first listing reel free</TransitionLink>.
+            <TransitionLink href="/pricing" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">See the full price list</TransitionLink> or{" "}
+            <TransitionLink href="/real-estate" className="text-bone-50 underline underline-offset-4 hover:text-accent-300">see real estate work</TransitionLink>.
           </p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
             {photos.map((ph) => (

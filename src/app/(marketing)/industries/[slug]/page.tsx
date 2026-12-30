@@ -173,7 +173,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             Book a call
           </SectionLabel>
           <h2 id="book-title" className="mb-10 font-display text-[clamp(2rem,4vw,3.5rem)] text-bone-50">
-            Free 15-minute call.
+            15-minute call.
           </h2>
           <CallForm page={path} businessPlaceholder={ind.slug === "airbnb-hosts" ? "Your listing or company" : ind.slug === "realtors" ? "Your brokerage" : `Your ${ind.name.toLowerCase().replace(/s$/, "")}`} />
         </div>

@@ -94,7 +94,7 @@ export default async function RealtorBundlePage() {
         links={[
           { href: "/real-estate", label: "Real estate photo and video" },
           { href: "/how-to-prepare-home-for-real-estate-photos-tampa", label: "Photo prep checklist" },
-          { href: "/free-listing-reel", label: "Free listing reel for agents" },
+          { href: "/pricing", label: "Real estate packages" },
           { href: "/airbnb-photos-and-cleaning", label: "Hosts: photos + turnover cleaning" },
         ]}
       />

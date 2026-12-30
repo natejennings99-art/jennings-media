@@ -44,11 +44,11 @@ export default async function ContactPage() {
         </div>
         <aside className="space-y-12 lg:col-span-3 lg:col-start-10">
           <div id="call" className="scroll-mt-32">
-            <SectionLabel className="mb-4">Free 15-minute call</SectionLabel>
+            <SectionLabel className="mb-4">15-minute call</SectionLabel>
             <p className="text-[15.5px] leading-relaxed text-mist-300">
               Rather talk it through first?{" "}
               <TransitionLink href={BRAND.callHref} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-                Book a free call
+                Book a call
               </TransitionLink>{" "}
               or text{" "}
               <a href={BRAND.phoneHref.replace("tel:", "sms:")} className="whitespace-nowrap text-bone-50 underline underline-offset-4 hover:text-accent-300">

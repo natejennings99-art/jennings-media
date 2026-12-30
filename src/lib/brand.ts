@@ -17,7 +17,7 @@ export const BRAND = {
   phoneHref: "tel:+15713173211",
   hours: "Mon–Fri, 9am–6pm",
   /**
-   * Where "Book a free 15-min call" goes: our own form at /book-a-call, which saves
+   * Where "Book a 15-min call" goes: our own form at /book-a-call, which saves
    * the lead and emails Nate. If you ever move to Calendly (or similar), paste that
    * URL here and every call button follows.
    */

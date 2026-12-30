@@ -59,7 +59,7 @@ export function FinalCta({
         <p className={secondary ? "mt-3 text-[15px] text-mist-300" : "mt-10 text-[15px] text-mist-300"}>
           Not sure yet?{" "}
           <Link href={BRAND.callHref} className="text-bone-50 underline underline-offset-4 hover:text-accent-300">
-            Book a free 15-minute call
+            Book a 15-minute call
           </Link>
         </p>
       </div>

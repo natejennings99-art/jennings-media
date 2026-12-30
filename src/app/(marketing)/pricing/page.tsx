@@ -152,7 +152,7 @@ export default async function PricingPage() {
             <p className="mt-1 text-[13px] leading-relaxed text-mist-400">
               {requestMode ? "Confirmed by text with your exact price." : "Calculated automatically from the property address."}{" "}
               {areas.filter((a) => a.travel_fee_cents === 0).length > 0 &&
-                `Free inside ${areas.filter((a) => a.travel_fee_cents === 0).map((a) => a.name).join(", ")}.`}
+                `No travel fee inside ${areas.filter((a) => a.travel_fee_cents === 0).map((a) => a.name).join(", ")}.`}
             </p>
           </div>
         </div>

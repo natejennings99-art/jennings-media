@@ -26,7 +26,7 @@ export type LeadOffer = {
 export const LEAD_OFFERS = {
   "instagram-audit": {
     key: "instagram-audit",
-    path: "/instagram-audit",
+    path: "/book-a-call",
     need: "Free 5-point Instagram audit",
     detail: { label: "Your Instagram handle", placeholder: "@yourbusiness", error: "Add the Instagram handle you want checked" },
     second: { label: "What do you sell? (optional)", placeholder: "Restaurant, gym, salon, listings…" },

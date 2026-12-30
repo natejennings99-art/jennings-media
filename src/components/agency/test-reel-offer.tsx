@@ -66,7 +66,7 @@ export function TestReelOffer() {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Magnetic>
               <TransitionLink
-                href="/test-reel"
+                href="/book-a-call"
                 data-cursor="cta"
                 className="group inline-flex h-15 items-center gap-3 rounded-full bg-accent-300 pr-2 pl-7 text-[14px] font-semibold tracking-[0.04em] text-ink-950 uppercase transition-colors hover:bg-bone-50"
               >

@@ -17,7 +17,7 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/components/seo/json-ld";
  */
 const PATH = "/media-buying-tampa";
 const TITLE = "Media Buying in Tampa: Meta & Google Ads";
-const DESCRIPTION = "Media buying for Tampa Bay businesses: we plan, buy and manage your Meta, Google and YouTube ads, and make the ads too. Plain prices. Book a free 15-minute call.";
+const DESCRIPTION = "Media buying for Tampa Bay businesses: we plan, buy and manage your Meta, Google and YouTube ads, and make the ads too. Plain prices. Book a 15-minute call.";
 
 export const metadata: Metadata = {
   title: TITLE,

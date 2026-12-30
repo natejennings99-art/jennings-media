@@ -7,7 +7,7 @@ import { TransitionLink } from "@/components/experience/transition";
 import { SectionLabel } from "./section-label";
 
 const TILES = [
-  { href: "/real-estate", slug: "great-falls", title: "Real Estate", text: "Photos, film, drone, 3D tours & floor plans. Packages from $250.", cta: "See packages", extra: { href: "/free-listing-reel", label: "First reel free" } },
+  { href: "/real-estate", slug: "great-falls", title: "Real Estate", text: "Photos, film, drone, 3D tours & floor plans. Packages from $250.", cta: "See packages", extra: { href: "/pricing", label: "Packages from $250" } },
   { href: "/events", slug: "stadium", title: "Events & Sports", text: "Client events, polo and team nights, filmed and photographed.", cta: "See the events" },
   { href: "/work", slug: "groom", title: "Brands & Campaigns", text: "Films, social and content for brands that want to be seen.", cta: "See the work" },
 ] as const;
